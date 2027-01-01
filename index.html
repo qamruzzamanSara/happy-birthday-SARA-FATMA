@@ -1,0 +1,3282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Sara Fatma! ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Playfair Display & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#14081e',
+                        wine: '#2a0f2e',
+                        rosegold: '#e8b4b8',
+                        blush: '#f7d6d9',
+                        gold: '#f5d08a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Romantic Theme & Animations */
+        :root {
+            --bg-gradient: radial-gradient(circle at top center, #3b163d 0%, #1d0b26 45%, #110518 100%);
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: #fff5f7;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Background Canvas for Bokeh, Hearts & Sparkles */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Confetti & Heart Shower Canvas */
+        #fx-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Glassmorphic Card */
+        .glass-card {
+            background: rgba(255, 240, 245, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 208, 138, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* Glowing Text */
+        .text-glow {
+            text-shadow: 0 0 18px rgba(245, 208, 138, 0.55), 0 0 36px rgba(232, 180, 184, 0.35);
+        }
+
+        /* Romantic Pulse Button */
+        .btn-romantic {
+            background: linear-gradient(135deg, #d86c8e 0%, #a83c63 50%, #e5a98b 100%);
+            background-size: 200% auto;
+            box-shadow: 0 8px 25px rgba(216, 108, 142, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+            transition: all 0.35s ease;
+        }
+
+        .btn-romantic:hover, .btn-romantic:active {
+            background-position: right center;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(232, 180, 184, 0.55);
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(216, 108, 142, 0.45); }
+            50% { transform: scale(1.04); box-shadow: 0 12px 35px rgba(245, 208, 138, 0.6); }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 2.4s ease-in-out infinite;
+        }
+
+        /* Lock Screen Shake on Wrong Password */
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake-error {
+            animation: shakeError 0.4s ease;
+        }
+
+        /* Step Transitions */
+        .step-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px) scale(0.98);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .step-section.active {
+            display: flex;
+        }
+        .step-section.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* ===================== */
+        /* Interactive CSS Cake  */
+        /* ===================== */
+        .cake-wrapper {
+            position: relative;
+            width: 220px;
+            height: 190px;
+            margin: 0 auto;
+        }
+
+        .cake-plate {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 230px;
+            height: 16px;
+            background: linear-gradient(90deg, #c9a063, #f5d08a, #c9a063);
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .cake-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 14px 14px 8px 8px;
+        }
+
+        .layer-bottom {
+            bottom: 10px;
+            width: 190px;
+            height: 62px;
+            background: linear-gradient(180deg, #f3a6b8 0%, #c85c7e 100%);
+            box-shadow: inset 0 -6px 12px rgba(0,0,0,0.2);
+        }
+
+        .layer-top {
+            bottom: 68px;
+            width: 145px;
+            height: 50px;
+            background: linear-gradient(180deg, #ffdee6 0%, #e58ea6 100%);
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Icing Drips */
+        .icing-drip {
+            position: absolute;
+            top: 0;
+            width: 18px;
+            height: 22px;
+            background: #fff5f8;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .icing-top {
+            position: absolute;
+            top: -5px;
+            left: 0;
+            width: 100%;
+            height: 16px;
+            background: #fff5f8;
+            border-radius: 50%;
+        }
+
+        /* Candles */
+        .candles-row {
+            position: absolute;
+            bottom: 118px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 5;
+        }
+
+        .candle {
+            position: relative;
+            width: 12px;
+            height: 44px;
+            background: repeating-linear-gradient(
+                45deg,
+                #fff5f7,
+                #fff5f7 5px,
+                #f5b5c5 5px,
+                #f5b5c5 10px
+            );
+            border-radius: 4px 4px 2px 2px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+        }
+
+        .wick {
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 8px;
+            background: #333;
+        }
+
+        .flame {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 24px;
+            background: radial-gradient(ellipse at bottom, #fffbe0 10%, #ffbe3b 55%, #ff6b2b 95%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 18px #ffbe3b, 0 0 36px #ff6b2b;
+            transform-origin: center bottom;
+            animation: flicker 0.18s infinite alternate;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+            100% { transform: translateX(-50%) scale(1.08, 0.96) rotate(2deg); }
+        }
+
+        .candle.out .flame {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.1);
+            animation: none;
+        }
+
+        /* Smoke Puff */
+        .smoke {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(240, 235, 245, 0.7);
+            filter: blur(4px);
+            opacity: 0;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .candle.out .smoke {
+            animation: smokeRise 1.6s ease-out forwards;
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.85; transform: translate(-50%, 0) scale(0.8); }
+            100% { opacity: 0; transform: translate(-35%, -55px) scale(2.8); }
+        }
+
+        /* ===================== */
+        /* Interactive Flip Card */
+        /* ===================== */
+        .flip-card {
+            perspective: 1000px;
+            height: 165px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(145deg, rgba(255, 224, 232, 0.14), rgba(168, 60, 99, 0.18));
+            border: 1px solid rgba(245, 208, 138, 0.35);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(145deg, rgba(216, 108, 142, 0.28), rgba(42, 15, 46, 0.92));
+            border: 1px solid rgba(245, 208, 138, 0.55);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            transform: rotateY(180deg);
+        }
+
+        /* Envelope Animation */
+        .envelope-box {
+            transition: all 0.5s ease;
+        }
+        .letter-paper {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 1s ease, opacity 0.8s ease;
+        }
+        .letter-paper.open {
+            max-height: 1200px;
+            opacity: 1;
+        }
+
+        /* Toast Notification */
+        #toast-msg {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+        }
+
+        /* ===================== */
+        /* Tap to Kiss Animations */
+        /* ===================== */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.06); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.08); }
+            70% { transform: scale(1); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 1.8s ease-in-out infinite;
+        }
+
+        @keyframes rosyFlash {
+            0% { opacity: 0; }
+            30% { opacity: 0.45; }
+            100% { opacity: 0; }
+        }
+        #rosy-flash {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255, 133, 173, 0.55) 0%, rgba(216, 108, 142, 0.25) 55%, transparent 100%);
+            pointer-events: none;
+            z-index: 45;
+            opacity: 0;
+        }
+        #rosy-flash.flash {
+            animation: rosyFlash 0.75s ease-out forwards;
+        }
+
+        .floating-kiss {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            user-select: none;
+            will-change: transform, opacity;
+            animation: floatKissUp var(--dur, 2.2s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes floatKissUp {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+            }
+            25% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--drift-x, 20px) * 0.4), calc(-50% - 70px)) scale(1.25) rotate(var(--rot, 15deg));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--drift-x, 20px)), calc(-50% - var(--rise, 260px))) scale(1.5) rotate(var(--rot-end, -20deg));
+            }
+        }
+
+        /* Dreamy Rose-Velvet Backdrop for Dedicated 'Just For You' Page */
+        body.kiss-mode {
+            background: radial-gradient(circle at center, #5c1938 0%, #2d0c24 52%, #130412 100%);
+            transition: background 0.9s ease;
+        }
+
+        /* Dreamy Midnight-Indigo & Deep Rose-Velvet Backdrop for Step 6 */
+        body.memory-mode {
+            background: radial-gradient(circle at top center, #281b4e 0%, #2d0c2e 48%, #0a0618 100%);
+            transition: background 0.9s ease;
+        }
+
+        /* Interactive Glowing Kiss Pad */
+        .kiss-pad {
+            position: relative;
+            width: 176px;
+            height: 176px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, #ff9ab8 0%, #d84b7d 48%, #7a1842 100%);
+            border: 2px solid rgba(245, 208, 138, 0.65);
+            box-shadow:
+                0 0 38px rgba(232, 106, 146, 0.65),
+                0 0 75px rgba(245, 208, 138, 0.28),
+                inset 0 4px 18px rgba(255, 255, 255, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+        .kiss-pad:hover {
+            box-shadow:
+                0 0 48px rgba(255, 133, 173, 0.8),
+                0 0 90px rgba(245, 208, 138, 0.38),
+                inset 0 4px 22px rgba(255, 255, 255, 0.45);
+        }
+        .kiss-pad:active {
+            transform: scale(0.92);
+        }
+
+        /* Expanding Rosy Ripple Wave on Tap */
+        .kiss-ripple {
+            position: fixed;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 182, 208, 0.85);
+            background: radial-gradient(circle, rgba(255, 133, 173, 0.28) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 55;
+            transform: translate(-50%, -50%) scale(0.2);
+            animation: rippleExpand 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes rippleExpand {
+            0% {
+                opacity: 0.9;
+                width: 40px;
+                height: 40px;
+                transform: translate(-50%, -50%) scale(0.4);
+            }
+            100% {
+                opacity: 0;
+                width: 280px;
+                height: 280px;
+                transform: translate(-50%, -50%) scale(1.25);
+            }
+        }
+
+        /* Kiss Counter Bounce */
+        @keyframes counterBounce {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.28); }
+            75% { transform: scale(0.94); }
+            100% { transform: scale(1); }
+        }
+        .counter-bounce {
+            animation: counterBounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Dreamy Memory Card Sparkle & Fade-In */
+        @keyframes twinkleStar {
+            0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.25) rotate(15deg); }
+        }
+        .twinkle-star {
+            animation: twinkleStar 2.6s ease-in-out infinite;
+        }
+        @keyframes memoryFadeIn {
+            0% { opacity: 0; transform: translateY(14px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .memory-card-glow {
+            animation: memoryFadeIn 0.9s ease-out forwards;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), 0 0 32px rgba(245, 208, 138, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        /* Sealed Tap to Reveal Card & Reveal Transition */
+        .reveal-sealed-card {
+            background: linear-gradient(145deg, rgba(40, 27, 78, 0.72), rgba(74, 22, 58, 0.62));
+            border: 1px solid rgba(245, 208, 138, 0.48);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(245, 208, 138, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.35s ease;
+        }
+        .reveal-sealed-card:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 42px rgba(245, 208, 138, 0.32);
+        }
+        .reveal-sealed-card.revealed-hide {
+            opacity: 0;
+            transform: scale(0.9) rotateX(18deg);
+            pointer-events: none;
+        }
+        #memory-revealed-card {
+            display: none;
+            opacity: 0;
+            transform: translateY(16px) scale(0.96);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #memory-revealed-card.open {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Step 7: Heart Reflection Burst Overlay */
+        #heart-reflect-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 65;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        #heart-reflect-overlay.active {
+            opacity: 1;
+        }
+        #heart-reflect-overlay .heart-svg-wrap {
+            transform: scale(0.3);
+            opacity: 0;
+            filter: drop-shadow(0 0 36px rgba(255, 110, 155, 0.9)) drop-shadow(0 0 70px rgba(245, 208, 138, 0.55));
+        }
+        #heart-reflect-overlay.active .heart-svg-wrap {
+            animation: heartReflectPop 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Step 8: Couple Emoji Reflection Burst Overlay */
+        #couple-reflect-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 65;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        #couple-reflect-overlay.active {
+            opacity: 1;
+        }
+        #couple-reflect-overlay .couple-wrap {
+            transform: scale(0.3);
+            opacity: 0;
+            filter: drop-shadow(0 0 36px rgba(255, 110, 155, 0.9)) drop-shadow(0 0 70px rgba(245, 208, 138, 0.55));
+        }
+        #couple-reflect-overlay.active .couple-wrap {
+            animation: heartReflectPop 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Step 9: Sparkling Heart (💖) Reflection Burst Overlay */
+        #song-reflect-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 65;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        #song-reflect-overlay.active {
+            opacity: 1;
+        }
+        #song-reflect-overlay .song-heart-wrap {
+            transform: scale(0.3);
+            opacity: 0;
+            filter: drop-shadow(0 0 36px rgba(255, 110, 155, 0.9)) drop-shadow(0 0 70px rgba(245, 208, 138, 0.55));
+        }
+        #song-reflect-overlay.active .song-heart-wrap {
+            animation: heartReflectPop 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes heartReflectPop {
+            0% { transform: scale(0.25); opacity: 0; }
+            25% { transform: scale(1.18); opacity: 1; }
+            45% { transform: scale(0.98); opacity: 1; }
+            70% { transform: scale(1.08); opacity: 0.95; }
+            100% { transform: scale(1.55); opacity: 0; }
+        }
+
+        /* Step 7: Video Sealed Card Reveal */
+        #video-revealed-wrapper {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px) scale(0.96);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #video-revealed-wrapper.open {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* ===================== */
+        /* Romantic Video Frame  */
+        /* ===================== */
+        .video-cinema-frame {
+            position: relative;
+            aspect-ratio: 9 / 16;
+            max-width: 290px;
+            width: 100%;
+            margin: 0 auto;
+            border-radius: 1.75rem;
+            overflow: hidden;
+            background: rgba(18, 7, 26, 0.85);
+            border: 1.5px solid rgba(245, 208, 138, 0.45);
+            box-shadow:
+                0 0 36px rgba(232, 106, 146, 0.32),
+                0 0 65px rgba(245, 208, 138, 0.16),
+                0 20px 45px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .video-overlay-btn {
+            background: radial-gradient(circle at center, rgba(216, 108, 142, 0.88) 0%, rgba(168, 60, 99, 0.92) 100%);
+            border: 1.5px solid rgba(245, 208, 138, 0.75);
+            box-shadow: 0 0 28px rgba(232, 106, 146, 0.65), 0 8px 20px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+        .video-overlay-btn:hover {
+            transform: scale(1.08);
+        }
+        .video-overlay-btn:active {
+            transform: scale(0.94);
+        }
+
+        .video-progress-track {
+            height: 4px;
+            background: rgba(255, 240, 245, 0.25);
+            border-radius: 9999px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .video-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f5d08a 0%, #e86a92 100%);
+            border-radius: 9999px;
+            transition: width 0.12s linear;
+        }
+
+        /* ===================== */
+        /* Step 12: Orchid Bloom */
+        /* ===================== */
+        @keyframes orchidSway {
+            0%, 100% { transform: rotate(-2deg) scale(1); }
+            50% { transform: rotate(2deg) scale(1.03); }
+        }
+        .orchid-flower-svg {
+            transform-origin: center bottom;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease;
+        }
+        .orchid-flower-svg.bloomed {
+            animation: orchidSway 3.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 28px rgba(232, 121, 249, 0.65)) drop-shadow(0 0 48px rgba(245, 208, 138, 0.35));
+            transform: scale(1.12);
+        }
+        .orchid-petal {
+            transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.8s ease;
+            transform-origin: 100px 100px;
+        }
+        .orchid-flower-svg:not(.bloomed) .orchid-petal {
+            transform: scale(0.72);
+            opacity: 0.85;
+        }
+        .orchid-flower-svg.bloomed .orchid-petal {
+            transform: scale(1);
+            opacity: 1;
+        }
+        #orchid-wish-box {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(18px) scale(0.95);
+            transition: max-height 1s ease, opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #orchid-wish-box.show {
+            max-height: 360px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        @keyframes wishGlowText {
+            0%, 100% { text-shadow: 0 0 18px rgba(245, 208, 138, 0.65), 0 0 32px rgba(232, 121, 249, 0.45); }
+            50% { text-shadow: 0 0 28px rgba(255, 182, 219, 0.95), 0 0 48px rgba(245, 208, 138, 0.75); }
+        }
+        .wish-glow-anim {
+            animation: wishGlowText 2.2s ease-in-out infinite;
+        }
+
+        /* Hide Netlify Badge if injected */
+        iframe[src*="netlify"],
+        a[href*="netlify.com"][style*="fixed"],
+        div[class*="netlify-badge"],
+        #netlify-badge {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen px-4 py-8">
+
+    <!-- ============================================== -->
+    <!-- PASSWORD LOCK SCREEN (Only for Sara Fatma)     -->
+    <!-- ============================================== -->
+    <div id="lock-screen" class="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-[radial-gradient(circle_at_top_center,#3b163d_0%,#1d0b26_48%,#0d0314_100%)] transition-opacity duration-700">
+        <div id="lock-card" class="glass-card rounded-[2rem] p-7 sm:p-9 max-w-sm w-full text-center relative overflow-hidden border border-gold/45 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+            <span class="twinkle-star absolute top-4 left-5 text-gold text-sm pointer-events-none">✦</span>
+            <span class="twinkle-star absolute top-8 right-6 text-pink-300 text-sm pointer-events-none" style="animation-delay: 0.6s;">💖</span>
+            <span class="twinkle-star absolute bottom-8 left-6 text-blush text-xs pointer-events-none" style="animation-delay: 1.2s;">✨</span>
+
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-rose-500/20 border border-gold/50 flex items-center justify-center text-3xl shadow-[0_0_25px_rgba(245,208,138,0.28)] animate-heartbeat">
+                🔒
+            </div>
+            <div class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-gold/35 text-gold text-[10px] tracking-[0.22em] uppercase mb-2">
+                Private Surprise
+            </div>
+            <h1 class="font-script text-4xl sm:text-5xl text-blush text-glow mb-2">
+                For Sara Fatma
+            </h1>
+            <p class="text-xs text-rose-100/80 font-light leading-relaxed mb-5">
+                Hint: Hamari first meeting ki date? 💕<br>
+                <span class="text-gold/90">(Format: DD-MM-YYYY)</span>
+            </p>
+
+            <form id="lock-form" class="flex flex-col gap-3">
+                <input id="lock-input" type="text" inputmode="numeric" autocomplete="off"
+                    placeholder="DD-MM-YYYY"
+                    class="w-full text-center tracking-[0.18em] text-sm sm:text-base font-medium text-white bg-white/10 border border-gold/40 rounded-full px-5 py-3 focus:outline-none focus:border-gold focus:bg-white/15 placeholder:text-rose-200/45 transition">
+                <p id="lock-error" class="text-[11px] text-pink-300 h-4 opacity-0 transition-opacity duration-300">
+                    Oops! Galat date hai, phir se try kijiye 😅
+                </p>
+                <button type="submit"
+                    class="btn-romantic animate-soft-pulse text-white font-medium text-sm sm:text-base px-6 py-3.5 rounded-full w-full flex items-center justify-center gap-2">
+                    <span>Unlock Surprise 🔓❤️</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Background Bokeh, Floating Hearts & Golden Sparkles Canvas -->
+    <canvas id="bg-canvas"></canvas>
+    <!-- Foreground FX Canvas (Confetti & Heart Shower) -->
+    <canvas id="fx-canvas"></canvas>
+    <!-- Rosy Glow Flash Overlay for Tap to Kiss -->
+    <div id="rosy-flash"></div>
+    <!-- Glowing Heart Reflection Overlay (Step 7 Reveal) -->
+    <div id="heart-reflect-overlay" aria-hidden="true">
+        <div class="heart-svg-wrap flex flex-col items-center justify-center">
+            <svg viewBox="0 0 200 180" class="w-48 h-44 sm:w-56 sm:h-52">
+                <defs>
+                    <radialGradient id="heartGlowGrad" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#ffd6e6"/>
+                        <stop offset="40%" stop-color="#ff5c8d"/>
+                        <stop offset="100%" stop-color="#a81c50"/>
+                    </radialGradient>
+                </defs>
+                <path d="M100 168 C96 164 14 108 14 54 C14 24 38 4 64 4 C82 4 94 14 100 28 C106 14 118 4 136 4 C162 4 186 24 186 54 C186 108 104 164 100 168 Z"
+                    fill="url(#heartGlowGrad)" stroke="#f5d08a" stroke-width="3.5"/>
+                <path d="M52 34 C38 34 30 46 30 58" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <p class="font-script text-3xl sm:text-4xl text-gold text-glow -mt-2">For You, Sara ❤️</p>
+        </div>
+    </div>
+
+    <!-- Glowing Couple Emoji Reflection Overlay (Step 8 Reveal) -->
+    <div id="couple-reflect-overlay" aria-hidden="true">
+        <div class="couple-wrap flex flex-col items-center justify-center">
+            <span class="text-8xl sm:text-9xl drop-shadow-[0_0_25px_rgba(255,133,173,0.85)]">💑</span>
+            <p class="font-script text-3xl sm:text-4xl text-gold text-glow mt-2">Hamesha Saath, Sara ❤️</p>
+        </div>
+    </div>
+
+    <!-- Glowing Sparkling Heart Reflection Overlay (Step 9 Reveal) -->
+    <div id="song-reflect-overlay" aria-hidden="true">
+        <div class="song-heart-wrap flex flex-col items-center justify-center">
+            <span class="text-8xl sm:text-9xl drop-shadow-[0_0_25px_rgba(255,133,173,0.85)]">💖</span>
+            <p class="font-script text-3xl sm:text-4xl text-gold text-glow mt-2">Tere Jaisi Hoor Na Koi… 💖</p>
+        </div>
+    </div>
+
+    <!-- Floating Music Toggle Button -->
+    <button id="music-toggle" type="button" aria-label="Toggle Background Music"
+        class="fixed top-4 right-4 z-40 w-11 h-11 rounded-full glass-card border border-gold/45 flex items-center justify-center text-lg shadow-lg hover:scale-105 active:scale-95 transition">
+        <span id="music-icon">🎵</span>
+    </button>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-md mx-auto flex flex-col items-center justify-center my-auto">
+
+        <!-- ============================================== -->
+        <!-- LIVE COUNT-UP TIMER (Since 20 Dec 2026 1:37 AM)-->
+        <!-- ============================================== -->
+        <div id="live-timer-banner" class="w-full sticky top-3 z-30 mb-5 pr-12 sm:pr-0">
+            <div class="glass-card rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 border border-gold/40 bg-[#1a0a24]/80 text-center shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+                <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-gold font-medium mb-2 flex items-center justify-center gap-1.5">
+                    <span class="animate-heartbeat inline-block">💖</span>
+                    <span>Since 20 December 2026 • 1:37 AM</span>
+                </p>
+                <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+                    <div class="rounded-xl bg-white/[0.07] border border-gold/25 py-1.5 px-1">
+                        <div id="timer-days" class="font-serif text-base sm:text-lg font-semibold text-blush leading-none tabular-nums">00</div>
+                        <div class="text-[9px] uppercase tracking-wider text-rose-200/75 mt-1">Days</div>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.07] border border-gold/25 py-1.5 px-1">
+                        <div id="timer-hours" class="font-serif text-base sm:text-lg font-semibold text-blush leading-none tabular-nums">00</div>
+                        <div class="text-[9px] uppercase tracking-wider text-rose-200/75 mt-1">Hours</div>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.07] border border-gold/25 py-1.5 px-1">
+                        <div id="timer-minutes" class="font-serif text-base sm:text-lg font-semibold text-blush leading-none tabular-nums">00</div>
+                        <div class="text-[9px] uppercase tracking-wider text-rose-200/75 mt-1">Minutes</div>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.07] border border-gold/25 py-1.5 px-1">
+                        <div id="timer-seconds" class="font-serif text-base sm:text-lg font-semibold text-gold leading-none tabular-nums">00</div>
+                        <div class="text-[9px] uppercase tracking-wider text-rose-200/75 mt-1">Seconds</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- STEP 1: HERO WELCOME SCREEN                    -->
+        <!-- ============================================== -->
+        <section id="step-1" class="step-section active visible w-full flex-col items-center text-center">
+            <div class="glass-card rounded-[2rem] p-8 sm:p-10 w-full relative overflow-hidden">
+                <div class="inline-block px-4 py-1 rounded-full bg-white/10 border border-gold/35 text-gold text-[10px] tracking-[0.22em] uppercase mb-4">
+                    31st December • Special Day
+                </div>
+                <div class="text-5xl sm:text-6xl mb-4 animate-heartbeat">🎂❤️</div>
+                <h1 class="font-script text-5xl sm:text-6xl text-blush text-glow leading-tight mb-3">
+                    Happy Birthday<br>Sara Fatma
+                </h1>
+                <p class="text-xs sm:text-sm text-rose-100/85 font-light leading-relaxed mb-7">
+                    Meri zindagi ki sabse khoobsurat khushi ke liye, ek chhota sa surprise… sirf aapke naam. ✨
+                </p>
+                <button id="open-surprise-btn" type="button"
+                    class="btn-romantic animate-soft-pulse text-white font-medium text-sm sm:text-base px-8 py-4 rounded-full w-full flex items-center justify-center gap-2">
+                    <span>Open Your Surprise 🎁</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- STEP 2: INTERACTIVE BIRTHDAY CAKE              -->
+        <!-- ============================================== -->
+        <section id="step-2" class="step-section w-full flex-col items-center text-center">
+            <div class="glass-card rounded-[2rem] p-7 sm:p-9 w-full">
+                <p class="text-xs uppercase tracking-[0.18em] text-gold mb-1">Make A Wish</p>
+                <h2 class="font-serif text-2xl sm:text-3xl text-blush text-glow mb-6">
+                    Blow Out The Candles 🎂
+                </h2>
+
+                <!-- CSS Birthday Cake -->
+                <div class="cake-wrapper my-4">
+                    <div class="candles-row">
+                        <div class="candle"><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+                        <div class="candle"><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+                        <div class="candle"><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+                    </div>
+                    <div class="cake-layer layer-top">
+                        <div class="icing-top"></div>
+                        <div class="icing-drip" style="left:12px;height:18px;"></div>
+                        <div class="icing-drip" style="left:48px;height:24px;"></div>
+                        <div class="icing-drip" style="left:86px;height:16px;"></div>
+                        <div class="icing-drip" style="left:118px;height:21px;"></div>
+                    </div>
+                    <div class="cake-layer layer-bottom">
+                        <div class="icing-top"></div>
+                        <div class="icing-drip" style="left:18px;height:22px;"></div>
+                        <div class="icing-drip" style="left:60px;height:18px;"></div>
+                        <div class="icing-drip" style="left:108px;height:25px;"></div>
+                        <div class="icing-drip" style="left:152px;height:19px;"></div>
+                    </div>
+                    <div class="cake-plate"></div>
+                </div>
+
+                <p id="wish-feedback" class="text-sm text-gold font-medium mt-4 mb-5 opacity-0 transition-opacity duration-500">
+                    Yayyy! Aapki har wish poori ho, meri pyaari Sara! ✨
+                </p>
+
+                <button id="blow-candle-btn" type="button"
+                    class="btn-romantic animate-soft-pulse text-white font-medium text-sm sm:text-base px-6 py-4 rounded-full w-full flex items-center justify-center gap-2">
+                    <span>Make a Wish &amp; Blow Candles 🕯️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- STEP 3: SPECIAL LOVE LETTER (ENVELOPE REVEAL)  -->
+        <!-- ============================================== -->
+        <section id="step-3" class="step-section w-full flex-col items-center text-center">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 w-full text-left">
+                <div class="text-center mb-5">
+                    <span class="text-3xl inline-block mb-1">💌</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl text-blush text-glow">
+                        Dil Ki Baat, Sirf Aapke Liye
+                    </h2>
+                    <p class="text-xs text-rose-200/75 mt-1">Tap below to open my letter</p>
+                </div>
+
+                <!-- Interactive Envelope Trigger -->
+                <div id="envelope-trigger"
+                    class="envelope-box cursor-pointer rounded-2xl p-5 mb-4 bg-gradient-to-br from-rose-400/20 to-amber-200/15 border border-gold/40 flex flex-col items-center justify-center text-center hover:scale-[1.02] transition">
+                    <div class="w-12 h-12 rounded-full bg-rose-500/30 border border-gold/50 flex items-center justify-center text-xl mb-2">
+                        ❤️
+                    </div>
+                    <p class="font-medium text-sm text-blush">For Sara Fatma — Tap to Read</p>
+                </div>
+
+                <!-- Heartfelt Letter Paper -->
+                <div id="letter-content" class="letter-paper">
+                    <div class="rounded-2xl p-5 bg-[#200b26]/75 border border-gold/25 text-rose-50/95 text-sm leading-relaxed space-y-4 font-light shadow-inner">
+                        <p class="font-serif text-lg text-gold">
+                            Happy Birthday, meri pyari Sara Fatma! ❤️
+                        </p>
+                        <p>
+                            Aapke meri zindagi mein aane se jaise har cheez badal si gayi hai. Jo khushi, jo sukoon aur jo roshni aap lekar aayi hain, usse main shabdon mein bayan nahi kar sakta. Maine aapko abhi tak dekha bhi nahi hai, phir bhi aapki baatein dil ko itna sukoon deti hain. Humari raat bhar ki wo pyaari si conversations mujhe bahut achhi lagti hain, aur har pal bas aapki baatein hi yaad aati rehti hain... main khud-ba-khud muskurane lagta hoon.
+                        </p>
+                        <p>
+                            Meri bas yahi dua hai ki aapki ye pyaari si muskaan kabhi kam na ho, aapki har khwaish poori ho, aur aane wala har naya saal aur har janamdin hum saath milkar manayein.
+                        </p>
+                        <p>
+                            Thank you meri zindagi ko itna khoobsurat banane ke liye.
+                        </p>
+                        <div class="pt-2 text-right">
+                            <p class="text-xs text-rose-200/80">Hamesha aapka,</p>
+                            <p class="font-script text-3xl text-gold mt-1">Qamruzzaman ❤️</p>
+                        </div>
+                    </div>
+
+                    <button id="to-cards-btn"
+                        class="btn-romantic text-white font-medium text-sm px-6 py-3.5 rounded-full w-full mt-5 flex items-center justify-center gap-2">
+                        <span>Why You Make Me Smile ✨</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- STEP 4: "WHY YOU MAKE ME SMILE" FLIP CARDS     -->
+        <!-- ============================================== -->
+        <section id="step-4" class="step-section w-full flex-col items-center text-center">
+            <div class="glass-card rounded-3xl p-6 sm:p-7 w-full">
+                <p class="text-xs uppercase tracking-[0.18em] text-gold mb-1">Tap Each Card</p>
+                <h2 class="font-serif text-2xl sm:text-3xl text-blush mb-5">
+                    Why You Make Me Smile 😊
+                </h2>
+
+                <!-- 2x2 Grid on Mobile/Tablet -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+                    <!-- Card 1 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="text-3xl mb-2">🌙</span>
+                                <h3 class="font-medium text-blush text-sm">Raat Bhar Ki Baatein</h3>
+                                <span class="text-[10px] text-gold/80 mt-2">Tap to reveal ✨</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-xs sm:text-sm text-rose-50 leading-relaxed">
+                                    Humari raat bhar ki wo pyaari si conversations mere din ka sabse khoobsurat hissa hoti hain.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="text-3xl mb-2">💭</span>
+                                <h3 class="font-medium text-blush text-sm">Har Pal Aapka Khayal</h3>
+                                <span class="text-[10px] text-gold/80 mt-2">Tap to reveal ✨</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-xs sm:text-sm text-rose-50 leading-relaxed">
+                                    Chahe kitna bhi busy rahoon, dimaag aur dil mein bas aapki baatein hi ghoomti rehti hain.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="text-3xl mb-2">✨</span>
+                                <h3 class="font-medium text-blush text-sm">Mera Sukoon</h3>
+                                <span class="text-[10px] text-gold/80 mt-2">Tap to reveal ✨</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-xs sm:text-sm text-rose-50 leading-relaxed">
+                                    Aapko abhi tak dekha bhi nahi hai, phir bhi aapki baatein dil ko sabse zyada sukoon deti hain.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="text-3xl mb-2">🤝</span>
+                                <h3 class="font-medium text-blush text-sm">Hamesha Saath</h3>
+                                <span class="text-[10px] text-gold/80 mt-2">Tap to reveal ✨</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-xs sm:text-sm text-rose-50 leading-relaxed">
+                                    31st December se har aane wale din tak, main hamesha aapke saath hoon.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Hug & Kisses Button -->
+                <button id="hug-btn"
+                    class="btn-romantic animate-soft-pulse text-white font-medium text-sm sm:text-base px-6 py-4 rounded-full w-full flex items-center justify-center gap-2 mb-3">
+                    <span>Send a Big Hug &amp; Kisses 🤗💋</span>
+                </button>
+
+                <!-- Dedicated Next Page Button for 'Just For You' -->
+                <button id="open-just-for-you-btn"
+                    class="mt-4 w-full py-4 px-6 rounded-full font-medium text-sm sm:text-base text-blush bg-gradient-to-r from-rose-500/35 via-pink-500/30 to-amber-300/30 border border-gold/55 shadow-[0_0_28px_rgba(232,106,146,0.45)] hover:shadow-[0_0_38px_rgba(245,208,138,0.55)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 animate-heartbeat">
+                    <span>Just For You... Open Next Page 💌 →</span>
+                </button>
+
+                <!-- Replay Surprise Button -->
+                <button id="replay-btn"
+                    class="text-xs text-rose-200/75 hover:text-gold underline underline-offset-4 transition py-2 mt-4">
+                    Replay the Surprise 🔄
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- STEP 5: DEDICATED "JUST FOR YOU" KISS PAGE     -->
+        <!-- ============================================== -->
+        <section id="step-5" class="step-section w-full flex-col items-center text-center">
+            <!-- Top Back Navigation -->
+            <div class="w-full flex items-center justify-start mb-4">
+                <button id="back-to-card-btn"
+                    class="glass-card px-4 py-2 rounded-full text-xs text-blush hover:text-gold border border-gold/35 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
+                    <span>← Back to Birthday Card</span>
+                </button>
+            </div>
+
+            <div class="glass-card rounded-[2rem] p-7 sm:p-9 w-full relative overflow-hidden border-gold/45 bg-gradient-to-b from-rose-950/60 via-[#2a0c22]/75 to-[#160616]/85 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+                <!-- Soft Twilight Blush Glows -->
+                <div class="absolute -top-16 -left-16 w-44 h-44 bg-pink-500/25 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-16 -right-16 w-44 h-44 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="inline-block px-4 py-1 rounded-full bg-white/10 border border-gold/35 text-gold text-[10px] tracking-[0.22em] uppercase mb-3">
+                    A Little Secret Space
+                </div>
+
+                <h2 class="font-script text-4xl sm:text-5xl text-blush text-glow leading-tight mb-2">
+                    Just For You, Sara Fatma 💖
+                </h2>
+                <p class="text-xs sm:text-sm text-rose-100/80 font-light leading-relaxed mb-7">
+                    Dil se dil tak... har tap par mera ek pyaara sa ehsaas sirf aapke naam.
+                </p>
+
+                <!-- Centerpiece: Interactive Glowing Heart Pad -->
+                <div class="flex flex-col items-center justify-center my-4">
+                    <button id="tap-to-kiss-btn" aria-label="Tap to Send a Heart"
+                        class="kiss-pad animate-heartbeat">
+                        <span class="text-6xl drop-shadow-[0_4px_14px_rgba(255,255,255,0.45)] mb-1">❤️</span>
+                        <span class="text-[11px] font-medium tracking-wider uppercase text-white/95 px-3">
+                            Tap to Send a Heart
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Glowing Heart Counter -->
+                <div class="mt-6 flex justify-center">
+                    <div id="kiss-counter-badge"
+                        class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-gold/45 text-gold text-xs sm:text-sm font-medium shadow-[0_0_20px_rgba(245,208,138,0.2)]">
+                        <span>Hearts Sent:</span>
+                        <span id="kiss-count-num" class="font-semibold text-blush text-base">0</span>
+                        <span>❤️</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic Rotating Romantic Message Box -->
+                <div id="kiss-message-box"
+                    class="mt-5 min-h-[76px] flex items-center justify-center rounded-2xl px-5 py-4 bg-white/[0.06] border border-gold/25 shadow-inner transition-all duration-500">
+                    <p id="kiss-message-text" class="text-xs sm:text-sm text-rose-50/95 font-light italic leading-relaxed">
+                        "Upar glowing heart par tap kijiye, aur meri taraf se ek pyaara sa heart pop-up receive kijiye... ❤️"
+                    </p>
+                </div>
+
+                <!-- Footer Sign-off -->
+                <p class="mt-7 pt-4 border-t border-gold/20 font-serif text-xs sm:text-sm text-gold/90 tracking-wide">
+                    Sirf aapke liye, hamesha — Qamruzzaman ❤️
+                </p>
+
+                <!-- Navigate to Dedicated Step 6 Memory Page -->
+                <button id="open-memory-page-btn"
+                    class="mt-5 w-full py-4 px-6 rounded-full font-medium text-sm sm:text-base text-blush bg-gradient-to-r from-indigo-900/55 via-rose-600/40 to-amber-300/35 border border-gold/55 shadow-[0_0_26px_rgba(245,208,138,0.28)] hover:shadow-[0_0_38px_rgba(245,208,138,0.48)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2">
+                    <span>Ek Aur Khaas Baat... Hamari Pehli Raat 🌙 →</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- STEP 6: DEDICATED "HAMARI WO PEHLI RAAT" PAGE  -->
+        <!-- ============================================== -->
+        <section id="step-6" class="step-section w-full flex-col items-center text-center">
+            <!-- Top Back Navigation -->
+            <div class="w-full flex items-center justify-start mb-4">
+                <button id="back-to-kiss-btn"
+                    class="glass-card px-4 py-2 rounded-full text-xs text-blush hover:text-gold border border-gold/35 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
+                    <span>← Back to Kiss Page</span>
+                </button>
+            </div>
+
+            <!-- Sealed Mysterious 'Tap to Reveal' Card -->
+            <div id="memory-sealed-card" role="button" tabindex="0" aria-label="Tap to Reveal Hamari Pehli Raat"
+                class="reveal-sealed-card cursor-pointer w-full rounded-[2rem] p-9 sm:p-11 relative overflow-hidden flex flex-col items-center justify-center text-center">
+                <!-- Twinkling Stars -->
+                <span class="twinkle-star absolute top-5 left-6 text-gold text-base pointer-events-none" style="animation-delay: 0s;">✦</span>
+                <span class="twinkle-star absolute top-9 right-7 text-blush text-sm pointer-events-none" style="animation-delay: 0.6s;">✨</span>
+                <span class="twinkle-star absolute bottom-8 left-8 text-indigo-200 text-xs pointer-events-none" style="animation-delay: 1.2s;">✧</span>
+                <span class="twinkle-star absolute bottom-6 right-6 text-gold/90 text-sm pointer-events-none" style="animation-delay: 1.8s;">✦</span>
+
+                <div class="w-20 h-20 rounded-full bg-indigo-950/70 border border-gold/50 shadow-[0_0_32px_rgba(245,208,138,0.35)] flex items-center justify-center text-4xl mb-5 animate-soft-pulse">
+                    🌙
+                </div>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-gold text-glow mb-2">
+                    Tap to Reveal 🌙
+                </h2>
+                <p class="text-xs sm:text-sm text-rose-100/85 font-light leading-relaxed max-w-xs">
+                    Us raat ki ek khoobsurat yaad jo main kabhi nahi bhool sakta...
+                </p>
+
+                <span class="mt-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold text-[11px] tracking-widest uppercase">
+                    ✨ Touch to Open ✨
+                </span>
+            </div>
+
+            <!-- Revealed Full Memory Card -->
+            <div id="memory-revealed-card"
+                class="memory-card-glow w-full rounded-[2rem] p-6 sm:p-8 relative overflow-hidden glass-card border border-gold/45 bg-gradient-to-br from-[#281b4e]/80 via-[#2a0e2c]/85 to-[#0f071f]/92 text-center">
+                <!-- Soft Decorative Twinkling Stars -->
+                <span class="twinkle-star absolute top-4 left-5 text-gold text-sm pointer-events-none" style="animation-delay: 0s;">✦</span>
+                <span class="twinkle-star absolute top-8 right-6 text-blush text-xs pointer-events-none" style="animation-delay: 0.7s;">✨</span>
+                <span class="twinkle-star absolute bottom-6 left-7 text-gold/80 text-xs pointer-events-none" style="animation-delay: 1.3s;">✧</span>
+                <span class="twinkle-star absolute bottom-5 right-5 text-blush/90 text-sm pointer-events-none" style="animation-delay: 1.9s;">✦</span>
+
+                <!-- Ambient Glows -->
+                <div class="absolute -top-10 -right-10 w-36 h-36 bg-amber-300/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-10 -left-10 w-36 h-36 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col items-center">
+                    <h3 class="font-serif text-2xl sm:text-3xl text-blush text-glow mb-4">
+                        Hamari Wo Pehli Raat 🌙✨
+                    </h3>
+
+                    <!-- Glowing Badges -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
+                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/10 border border-gold/45 text-gold text-[11px] sm:text-xs font-medium tracking-wide shadow-sm">
+                            20 Dec 2026
+                        </span>
+                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-indigo-950/60 border border-gold/40 text-indigo-100 text-[11px] sm:text-xs font-medium tracking-wide shadow-sm">
+                            1:37 AM – 4:30 AM
+                        </span>
+                        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-rose-500/20 border border-blush/40 text-blush text-[11px] sm:text-xs font-medium tracking-wide shadow-sm">
+                            Sirf 10 Din… Par Ehsaas Hamesha Ke Liye
+                        </span>
+                    </div>
+
+                    <!-- Heartfelt Memory Message -->
+                    <p class="text-xs sm:text-sm text-rose-50/95 font-light leading-relaxed text-left sm:text-center bg-white/[0.05] rounded-2xl p-4 sm:p-5 border border-gold/20 shadow-inner">
+                        "Humein mile abhi bas 10 din hi hue hain, par lagta hai jaise sadiyon ka sukoon mil gaya ho. Wo date main kabhi nahi bhool sakta jis din aap mujhe mili thi, aur na hi wo waqt... <strong class="font-semibold text-gold">20-12-2026</strong>, raat ke <strong class="font-semibold text-gold">1:37 AM</strong> par hamari pehli mulaqat hui thi, aur us din humne subah <strong class="font-semibold text-gold">4:30 AM</strong> tak baatein ki thi. Wo lamha, wo raatein, aur aapki pyari si baatein mere liye duniya ka sabse khoobsurat ehsaas hain. Aaj aapke birthday par bas yahi dua hai ki aane wali har raat aur har din aise hi aapke saath muskuraate hue guzre. Happy Birthday, Sara Fatma! 💖"
+                    </p>
+
+                    <div class="mt-6 flex flex-wrap items-center justify-center gap-3 w-full">
+                        <button id="replay-starlight-btn"
+                            class="px-5 py-2.5 rounded-full text-xs font-medium text-gold bg-white/10 border border-gold/45 hover:bg-white/15 hover:scale-105 active:scale-95 transition">
+                            Replay Starlight ✨
+                        </button>
+                        <button id="return-start-btn"
+                            class="px-5 py-2.5 rounded-full text-xs font-medium text-blush bg-rose-500/20 border border-blush/35 hover:bg-rose-500/30 hover:scale-105 active:scale-95 transition">
+                            Return to Start 🔄
+                        </button>
+                    </div>
+
+                    <!-- Navigate to Dedicated Step 7 Video Page -->
+                    <button id="open-video-page-btn"
+                        class="mt-5 w-full py-4 px-6 rounded-full font-medium text-sm sm:text-base text-white btn-romantic animate-soft-pulse flex items-center justify-center gap-2">
+                        <span>Ek Chhota Sa Ehsaas… Open Next Page 🎬💖 →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- STEP 7: DEDICATED "TAP TO OPEN" VIDEO PAGE     -->
+        <!-- ============================================== -->
+        <section id="step-7" class="step-section w-full flex-col items-center text-center">
+            <!-- Top Back Navigation -->
+            <div class="w-full flex items-center justify-start mb-4">
+                <button id="back-to-memory-btn"
+                    class="glass-card px-4 py-2 rounded-full text-xs text-blush hover:text-gold border border-gold/35 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
+                    <span>← Back to Memory Page</span>
+                </button>
+            </div>
+
+            <!-- Sealed 'Tap to Open' Card -->
+            <div id="video-sealed-card" role="button" tabindex="0" aria-label="Tap to Open Special Video"
+                class="reveal-sealed-card cursor-pointer w-full rounded-[2rem] p-9 sm:p-11 relative overflow-hidden flex flex-col items-center justify-center text-center">
+                <span class="twinkle-star absolute top-5 left-6 text-gold text-base pointer-events-none" style="animation-delay: 0s;">✦</span>
+                <span class="twinkle-star absolute top-9 right-7 text-pink-300 text-sm pointer-events-none" style="animation-delay: 0.6s;">💖</span>
+                <span class="twinkle-star absolute bottom-8 left-8 text-blush text-xs pointer-events-none" style="animation-delay: 1.2s;">✨</span>
+                <span class="twinkle-star absolute bottom-6 right-6 text-gold/90 text-sm pointer-events-none" style="animation-delay: 1.8s;">✦</span>
+
+                <div class="w-24 h-24 rounded-full bg-rose-500/25 border border-gold/55 shadow-[0_0_38px_rgba(232,106,146,0.55)] flex items-center justify-center text-5xl mb-5 animate-heartbeat">
+                    ❤️
+                </div>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-blush text-glow mb-2">
+                    Tap to Open 🎬💖
+                </h2>
+                <p class="text-xs sm:text-sm text-rose-100/85 font-light leading-relaxed max-w-xs">
+                    Ek Chhota Sa Ehsaas, Sirf Aapke Liye… Dil se touch kijiye aur dekhiye ✨
+                </p>
+
+                <span class="mt-6 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-gold/45 text-gold text-[11px] tracking-widest uppercase">
+                    💖 Tap to Reveal Video 💖
+                </span>
+            </div>
+
+            <!-- Revealed Romantic Video Showcase Section -->
+            <div id="video-revealed-wrapper" class="w-full">
+                <div id="romantic-video-section"
+                    class="w-full rounded-[2rem] p-6 sm:p-8 relative overflow-hidden glass-card border border-gold/40 bg-gradient-to-b from-[#2a1238]/75 via-[#220b26]/85 to-[#120618]/92 text-center shadow-[0_22px_55px_rgba(0,0,0,0.55)]">
+                    <!-- Ambient Sparkles & Floating Hearts around the Frame -->
+                    <span class="twinkle-star absolute top-4 left-5 text-gold text-sm pointer-events-none" style="animation-delay: 0.2s;">✦</span>
+                    <span class="twinkle-star absolute top-10 right-5 text-pink-300 text-xs pointer-events-none" style="animation-delay: 0.9s;">💖</span>
+                    <span class="twinkle-star absolute bottom-16 left-4 text-blush text-xs pointer-events-none" style="animation-delay: 1.5s;">✨</span>
+                    <span class="twinkle-star absolute bottom-10 right-6 text-gold text-sm pointer-events-none" style="animation-delay: 2.1s;">✦</span>
+
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-gold/35 text-gold text-[10px] tracking-[0.2em] uppercase mb-3">
+                        Special Video Moment
+                    </div>
+
+                    <h3 class="font-serif text-xl sm:text-2xl text-blush text-glow leading-snug mb-1.5">
+                        Ek Chhota Sa Ehsaas, Sirf Aapke Liye… 🎬💖
+                    </h3>
+                    <p class="text-xs sm:text-sm text-rose-100/80 font-light italic mb-6">
+                        Hamari jodi bilkul aisi hi perfect hai…
+                    </p>
+
+                    <!-- Vertical 9:16 Glassmorphism Cinema Frame -->
+                    <div class="video-cinema-frame group">
+                        <video id="romantic-video"
+                            src="./Qamruzzaman.mp4"
+                            playsinline
+                            preload="metadata"
+                            class="w-full h-full object-cover rounded-[1.65rem]">
+                            Your browser does not support the video tag.
+                        </video>
+
+                        <!-- Fallback Hint (Shown if local MP4 is missing) -->
+                        <div id="video-error-hint" class="hidden absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#180820]/95 p-5 text-center rounded-[1.65rem]">
+                            <span class="text-3xl mb-2">🎬</span>
+                            <p class="text-xs text-blush font-medium mb-1">Video direct yahin play karein</p>
+                            <p class="text-[11px] text-rose-200/80 leading-relaxed mb-4">
+                                <span class="text-gold font-medium">Qamruzzaman.mp4</span> ko same folder mein rakhein, ya neeche se select karke abhi preview karein:
+                            </p>
+                            <label for="local-video-picker" class="cursor-pointer px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 text-white text-xs font-medium shadow-lg hover:scale-105 active:scale-95 transition">
+                                Choose Video File 📁
+                            </label>
+                            <input id="local-video-picker" type="file" accept="video/*" class="hidden">
+                        </div>
+
+                        <!-- Custom Glowing Play Overlay -->
+                        <button id="video-play-overlay" type="button" aria-label="Play romantic video"
+                            class="absolute inset-0 flex items-center justify-center bg-black/25 transition-opacity duration-300 z-10">
+                            <span class="video-overlay-btn w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl animate-heartbeat">
+                                <span id="video-overlay-icon" class="ml-0.5">❤️</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Mobile-Friendly Always-Visible Video 1 Controls -->
+                    <div class="mt-3 max-w-[300px] mx-auto rounded-2xl bg-[#180922]/90 border border-gold/30 p-3 flex flex-col gap-2.5">
+                        <div class="flex items-center gap-2">
+                            <span id="v1-cur" class="text-[10px] text-rose-100/90 tabular-nums w-8 text-left">0:00</span>
+                            <input id="v1-seek" type="range" min="0" max="100" step="0.1" value="0" class="flex-1 accent-pink-400 h-1.5 cursor-pointer" aria-label="Seek video 1">
+                            <span id="v1-dur" class="text-[10px] text-rose-100/90 tabular-nums w-8 text-right">0:00</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <button id="v1-back10" type="button" class="px-2.5 py-1.5 rounded-full bg-white/10 border border-gold/30 text-[11px] text-blush active:scale-95 transition">⏪ -10s</button>
+                            <button id="video-play-btn" type="button" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-medium flex items-center gap-1 active:scale-95 transition">
+                                <span id="video-play-icon">▶</span>
+                                <span id="video-play-text">Play</span>
+                            </button>
+                            <button id="v1-fwd10" type="button" class="px-2.5 py-1.5 rounded-full bg-white/10 border border-gold/30 text-[11px] text-blush active:scale-95 transition">+10s ⏩</button>
+                            <button id="video-mute-btn" type="button" class="w-8 h-8 rounded-full bg-white/10 border border-gold/30 flex items-center justify-center text-xs active:scale-95 transition" aria-label="Mute or Unmute">
+                                <span id="video-mute-icon">🔊</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sweet Caption Below Video -->
+                    <p class="mt-5 text-xs sm:text-sm text-rose-50/95 font-light leading-relaxed italic bg-white/[0.05] rounded-2xl p-4 border border-gold/20 shadow-inner">
+                        "Shayad isliye hum dono saath achhe hain…" — Har pal aapke saath, har baat aapki, meri zindagi ki sabse khoobsurat kahani hai. ❤️
+                    </p>
+
+                    <!-- Navigate to Dedicated Step 8 (Second Video Page) -->
+                    <button id="open-video2-page-btn"
+                        class="mt-5 w-full py-4 px-6 rounded-full font-medium text-sm sm:text-base text-white btn-romantic animate-soft-pulse flex items-center justify-center gap-2">
+                        <span>Subah Se Raat Tak… Ek Aur Ehsaas 🌅🌙 →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- STEP 8: SECOND VIDEO ("SUBAH SE RAAT TAK")     -->
+        <!-- ============================================== -->
+        <section id="step-8" class="step-section w-full flex-col items-center text-center">
+            <!-- Top Back Navigation -->
+            <div class="w-full flex items-center justify-start mb-4">
+                <button id="back-to-video1-btn"
+                    class="glass-card px-4 py-2 rounded-full text-xs text-blush hover:text-gold border border-gold/35 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
+                    <span>← Back to First Video</span>
+                </button>
+            </div>
+
+            <!-- Sealed 'Tap to Open' Card -->
+            <div id="video2-sealed-card" role="button" tabindex="0" aria-label="Tap to Open Subah Se Raat Tak Video"
+                class="reveal-sealed-card cursor-pointer w-full rounded-[2rem] p-9 sm:p-11 relative overflow-hidden flex flex-col items-center justify-center text-center">
+                <span class="twinkle-star absolute top-5 left-6 text-gold text-base pointer-events-none" style="animation-delay: 0s;">✦</span>
+                <span class="twinkle-star absolute top-9 right-7 text-pink-300 text-sm pointer-events-none" style="animation-delay: 0.6s;">💖</span>
+                <span class="twinkle-star absolute bottom-8 left-8 text-blush text-xs pointer-events-none" style="animation-delay: 1.2s;">🌅</span>
+                <span class="twinkle-star absolute bottom-6 right-6 text-gold/90 text-sm pointer-events-none" style="animation-delay: 1.8s;">🌙</span>
+
+                <div class="w-24 h-24 rounded-full bg-rose-500/25 border border-gold/55 shadow-[0_0_38px_rgba(232,106,146,0.55)] flex items-center justify-center text-5xl mb-5 animate-heartbeat">
+                    💕
+                </div>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-blush text-glow mb-2">
+                    Subah Se Raat Tak… 🌅🌙
+                </h2>
+                <p class="text-xs sm:text-sm text-rose-100/85 font-light leading-relaxed max-w-xs">
+                    Subah uthte hi sabse pehle, aur raat ko sone se pehle bhi… ek aakhri pyaara sa surprise! ✨
+                </p>
+
+                <span class="mt-6 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-gold/45 text-gold text-[11px] tracking-widest uppercase">
+                    💖 Tap to Watch 💖
+                </span>
+            </div>
+
+            <!-- Revealed Second Video Showcase -->
+            <div id="video2-revealed-wrapper" class="w-full hidden opacity-0 transition-all duration-700">
+                <div class="w-full rounded-[2rem] p-6 sm:p-8 relative overflow-hidden glass-card border border-gold/40 bg-gradient-to-b from-[#2a1238]/75 via-[#220b26]/85 to-[#120618]/92 text-center shadow-[0_22px_55px_rgba(0,0,0,0.55)]">
+                    <span class="twinkle-star absolute top-4 left-5 text-gold text-sm pointer-events-none" style="animation-delay: 0.2s;">✦</span>
+                    <span class="twinkle-star absolute top-10 right-5 text-pink-300 text-xs pointer-events-none" style="animation-delay: 0.9s;">💖</span>
+                    <span class="twinkle-star absolute bottom-16 left-4 text-blush text-xs pointer-events-none" style="animation-delay: 1.5s;">✨</span>
+                    <span class="twinkle-star absolute bottom-10 right-6 text-gold text-sm pointer-events-none" style="animation-delay: 2.1s;">✦</span>
+
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-gold/35 text-gold text-[10px] tracking-[0.2em] uppercase mb-3">
+                        Special Moment 2
+                    </div>
+
+                    <h3 class="font-serif text-xl sm:text-2xl text-blush text-glow leading-snug mb-1.5">
+                        Subah Se Raat Tak… Sirf Aap 💖✨
+                    </h3>
+                    <p class="text-xs sm:text-sm text-rose-100/80 font-light italic mb-6">
+                        "Main aapko bahut pasand karta hoon, Sara Fatma…"
+                    </p>
+
+                    <!-- Glassmorphism Video Frame (Landscape friendly) -->
+                    <div class="relative w-full max-w-[340px] mx-auto rounded-[1.5rem] overflow-hidden border-[1.5px] border-gold/45 bg-[#12071a]/85 shadow-[0_0_36px_rgba(232,106,146,0.32),0_20px_45px_rgba(0,0,0,0.65)]">
+                        <video id="romantic-video-2"
+                            src="./video_2.mp4"
+                            playsinline
+                            preload="metadata"
+                            class="w-full h-auto block rounded-[1.4rem]">
+                            Your browser does not support the video tag.
+                        </video>
+
+                        <!-- Fallback Hint (Shown if local MP4 is missing) -->
+                        <div id="video2-error-hint" class="hidden absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#180820]/95 p-5 text-center">
+                            <span class="text-3xl mb-2">🎬</span>
+                            <p class="text-xs text-blush font-medium mb-1">Video direct yahin play karein</p>
+                            <p class="text-[11px] text-rose-200/80 leading-relaxed mb-4">
+                                Video ka naam <span class="text-gold font-medium">video_2.mp4</span> rakhkar same folder mein daalein, ya neeche se select karein:
+                            </p>
+                            <label for="local-video-picker-2" class="cursor-pointer px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 text-white text-xs font-medium shadow-lg hover:scale-105 active:scale-95 transition">
+                                Choose Video File 📁
+                            </label>
+                            <input id="local-video-picker-2" type="file" accept="video/*" class="hidden">
+                        </div>
+                    </div>
+
+                    <!-- Mobile-Friendly Always-Visible Video 2 Controls -->
+                    <div class="mt-3 w-full max-w-[340px] mx-auto rounded-2xl bg-[#180922]/90 border border-gold/30 p-3 flex flex-col gap-2.5">
+                        <div class="flex items-center gap-2">
+                            <span id="v2-cur" class="text-[10px] text-rose-100/90 tabular-nums w-8 text-left">0:00</span>
+                            <input id="v2-seek" type="range" min="0" max="100" step="0.1" value="0" class="flex-1 accent-pink-400 h-1.5 cursor-pointer" aria-label="Seek video 2">
+                            <span id="v2-dur" class="text-[10px] text-rose-100/90 tabular-nums w-8 text-right">0:00</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <button id="v2-back10" type="button" class="px-2.5 py-1.5 rounded-full bg-white/10 border border-gold/30 text-[11px] text-blush active:scale-95 transition">⏪ -10s</button>
+                            <button id="v2-play-btn" type="button" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-medium flex items-center gap-1 active:scale-95 transition">
+                                <span id="v2-play-icon">▶</span>
+                                <span id="v2-play-text">Play</span>
+                            </button>
+                            <button id="v2-fwd10" type="button" class="px-2.5 py-1.5 rounded-full bg-white/10 border border-gold/30 text-[11px] text-blush active:scale-95 transition">+10s ⏩</button>
+                            <button id="v2-mute-btn" type="button" class="w-8 h-8 rounded-full bg-white/10 border border-gold/30 flex items-center justify-center text-xs active:scale-95 transition" aria-label="Mute or Unmute">
+                                <span id="v2-mute-icon">🔊</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="mt-5 text-xs sm:text-sm text-rose-50/95 font-light leading-relaxed italic bg-white/[0.05] rounded-2xl p-4 border border-gold/20 shadow-inner">
+                        "Subah uthte hi sabse pehle mujhe aapka hi khayal aata hai, aur raat ko sone se pehle bhi aakhri khayal aapka hi aata hai..." — Happy Birthday, meri sabse khaas! ❤️
+                    </p>
+
+                    <!-- Navigate to Dedicated Step 9 (Final Romantic Song Page) -->
+                    <button id="open-song-page-btn"
+                        class="mt-5 w-full py-4 px-6 rounded-full font-medium text-sm sm:text-base text-white btn-romantic animate-soft-pulse flex items-center justify-center gap-2">
+                        <span>Aakhri Tohfa… Sirf Aapke Naam 🎵💖 →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- STEP 9: FINAL ROMANTIC SONG ("KAABIL-E-TAREEF")-->
+        <!-- ============================================== -->
+        <section id="step-9" class="step-section w-full flex-col items-center text-center">
+            <!-- Top Back Navigation -->
+            <div class="w-full flex items-center justify-start mb-4">
+                <button id="back-to-video2-btn"
+                    class="glass-card px-4 py-2 rounded-full text-xs text-blush hover:text-gold border border-gold/35 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
+                    <span>← Back to Video</span>
+                </button>
+            </div>
+
+            <!-- Sealed 'Tap to Open' Card -->
+            <div id="song-sealed-card" role="button" tabindex="0" aria-label="Tap to Open Final Romantic Song"
+                class="reveal-sealed-card cursor-pointer w-full rounded-[2rem] p-9 sm:p-11 relative overflow-hidden flex flex-col items-center justify-center text-center">
+                <span class="twinkle-star absolute top-5 left-6 text-gold text-base pointer-events-none" style="animation-delay: 0s;">✦</span>
+                <span class="twinkle-star absolute top-9 right-7 text-pink-300 text-sm pointer-events-none" style="animation-delay: 0.6s;">💖</span>
+                <span class="twinkle-star absolute bottom-8 left-8 text-blush text-xs pointer-events-none" style="animation-delay: 1.2s;">🎵</span>
+                <span class="twinkle-star absolute bottom-6 right-6 text-gold/90 text-sm pointer-events-none" style="animation-delay: 1.8s;">✨</span>
+
+                <div class="w-24 h-24 rounded-full bg-rose-500/25 border border-gold/55 shadow-[0_0_38px_rgba(232,106,146,0.55)] flex items-center justify-center text-5xl mb-5 animate-heartbeat">
+                    🎵
+                </div>
+
+                <h2 class="font-serif text-2xl sm:text-3xl text-blush text-glow mb-2">
+                    Tere Jaisi Hoor Na Koi… 🎵💖
+                </h2>
+                <p class="text-xs sm:text-sm text-rose-100/85 font-light leading-relaxed max-w-xs">
+                    "Kaabil-e-Tareef Tu… Apsara Jaisi Hoobahoo" — Ek aakhri khoobsurat geet, sirf aapke naam! ✨
+                </p>
+
+                <span class="mt-6 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-gold/45 text-gold text-[11px] tracking-widest uppercase">
+                    💖 Tap to Open Song 💖
+                </span>
+            </div>
+
+            <!-- Revealed Romantic Song Showcase -->
+            <div id="song-revealed-wrapper" class="w-full hidden opacity-0 transition-all duration-700">
+                <div class="w-full rounded-[2rem] p-6 sm:p-8 relative overflow-hidden glass-card border border-gold/45 bg-gradient-to-b from-[#2a1238]/80 via-[#220b26]/90 to-[#120618]/95 text-center shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+                    <span class="twinkle-star absolute top-4 left-5 text-gold text-sm pointer-events-none">✦</span>
+                    <span class="twinkle-star absolute top-8 right-6 text-pink-300 text-sm pointer-events-none" style="animation-delay: 0.6s;">💖</span>
+                    <span class="twinkle-star absolute bottom-8 left-6 text-blush text-xs pointer-events-none" style="animation-delay: 1.2s;">✨</span>
+
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-gold/35 text-gold text-[10px] tracking-[0.2em] uppercase mb-3">
+                        Special Song • For Sara Fatma
+                    </div>
+
+                    <h3 class="font-serif text-xl sm:text-2xl text-blush text-glow leading-snug mb-1.5">
+                        Dilruba Dilnasheen 🎶💖
+                    </h3>
+                    <p class="text-xs sm:text-sm text-rose-100/80 font-light italic mb-5">
+                        "Tum mile, gul khile… gulzaar zindagi ye ho gayi!"
+                    </p>
+
+                    <!-- Glassmorphism Audio Player Card -->
+                    <div class="rounded-2xl p-5 bg-white/[0.06] border border-gold/35 shadow-inner mb-4">
+                        <audio id="romantic-song-audio" src="./song_last.mp3" preload="metadata" class="hidden"></audio>
+
+                        <!-- Mobile-Friendly Drag/Seek Bar -->
+                        <div class="flex items-center gap-2 mb-3">
+                            <span id="song-cur" class="text-[11px] text-rose-100/90 tabular-nums w-9 text-left">0:00</span>
+                            <input id="song-seek" type="range" min="0" max="100" step="0.1" value="0" class="flex-1 accent-pink-400 h-1.5 cursor-pointer" aria-label="Seek song">
+                            <span id="song-dur" class="text-[11px] text-rose-100/90 tabular-nums w-9 text-right">0:00</span>
+                        </div>
+
+                        <!-- Dedicated Tap to Play / Stop / -10s / +10s Controls -->
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <button id="song-back10" type="button" class="px-3 py-2 rounded-full bg-white/10 border border-gold/30 text-xs text-blush active:scale-95 transition">⏪ -10s</button>
+                            <button id="song-stop-btn" type="button" class="px-3 py-2 rounded-full bg-white/10 border border-gold/30 text-xs text-blush active:scale-95 transition">⏹ Stop</button>
+                            <button id="song-fwd10" type="button" class="px-3 py-2 rounded-full bg-white/10 border border-gold/30 text-xs text-blush active:scale-95 transition">+10s ⏩</button>
+                        </div>
+
+                        <button id="song-play-btn" type="button"
+                            class="btn-romantic w-full py-3 px-5 rounded-full text-white font-medium text-sm flex items-center justify-center gap-2 shadow-lg">
+                            <span id="song-play-icon">▶</span>
+                            <span id="song-play-label">Tap to Play Song 🎵</span>
+                        </button>
+
+                        <!-- Fallback Hint (Shown if local MP3 is missing) -->
+                        <div id="song-error-hint" class="hidden mt-4 p-3 rounded-xl bg-[#180820]/90 border border-gold/30 text-center">
+                            <p class="text-[11px] text-rose-200/85 leading-relaxed mb-2">
+                                <span class="text-gold font-medium">song_last.mp3</span> ko same folder mein rakhein, ya yahin se select karke play karein:
+                            </p>
+                            <label for="local-song-picker" class="cursor-pointer inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 text-white text-xs font-medium shadow-md hover:scale-105 active:scale-95 transition">
+                                Choose Song File 📁
+                            </label>
+                            <input id="local-song-picker" type="file" accept="audio/*" class="hidden">
+                        </div>
+                    </div>
+
+                    <!-- Romantic Quote Box -->
+                    <p class="text-xs sm:text-sm text-rose-50/95 font-light leading-relaxed italic bg-white/[0.05] rounded-2xl p-4 border border-gold/20 shadow-inner">
+                        "Kaabil-e-Tareef Tu, Apsara Jaisi Hoobahoo… Tera Asar Har Dam Roobaroo. Tere jaisi hoor na koi, meri pyaari Sara! ❤️"
+                    </p>
+
+                    <!-- Navigate to Dedicated Step 10 (Favourite Food & Sweet Treat) -->
+                    <button id="open-step10-btn" type="button"
+                        class="mt-5 w-full py-4 px-6 rounded-full font-medium text-sm sm:text-base text-white btn-romantic animate-soft-pulse flex items-center justify-center gap-2">
+                        <span>Aapki Favourite Treat… South Indian &amp; Kaju Katli 🍽️✨ →</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- STEP 10: INTERACTIVE FAVOURITE FOOD & SWEET    -->
+        <!-- ============================================== -->
+        <section id="step-10" class="step-section w-full flex-col items-center text-center">
+            <!-- Top Back Navigation -->
+            <div class="w-full flex items-center justify-start mb-4">
+                <button id="back-to-song-from-food-btn" type="button"
+                    class="glass-card px-4 py-2 rounded-full text-xs text-blush hover:text-gold border border-gold/35 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
+                    <span>← Back to Song</span>
+                </button>
+            </div>
+
+            <div class="glass-card rounded-[2rem] p-6 sm:p-8 w-full relative overflow-hidden border border-gold/45 bg-gradient-to-b from-[#2a1238]/80 via-[#220b26]/90 to-[#120618]/95 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+                <div class="inline-block px-4 py-1 rounded-full bg-white/10 border border-gold/35 text-gold text-[10px] tracking-[0.22em] uppercase mb-3">
+                    Special Birthday Treat
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl text-blush text-glow mb-1.5">
+                    Aapki Favourite Treats 🍽️✨
+                </h2>
+                <p class="text-xs text-rose-100/80 font-light mb-5">
+                    Tap karke ek-ek bite khayein aur enjoy karein! 😋
+                </p>
+
+                <div class="grid grid-cols-1 gap-4 mb-5">
+                    <!-- South Indian Masala Dosa Card -->
+                    <div id="south-indian-card" role="button" tabindex="0"
+                        class="cursor-pointer rounded-2xl p-4 bg-white/[0.06] border border-gold/35 hover:border-gold/70 hover:bg-white/[0.1] transition flex flex-col items-center">
+                        <h3 class="font-serif text-lg text-gold mb-1">South Indian Dosa 🥘</h3>
+                        <p id="dosa-status" class="text-[11px] text-rose-100/85 mb-2">Bites left: 4 — Tap to eat! 🥄</p>
+                        <svg viewBox="0 0 220 110" class="w-48 h-24">
+                            <!-- Plate -->
+                            <ellipse cx="110" cy="82" rx="95" ry="20" fill="rgba(245,208,138,0.22)" stroke="#f5d08a" stroke-width="2"/>
+                            <!-- Dosa Bites -->
+                            <path id="dosa-bite-1" d="M35,76 Q60,30 95,38 L95,78 Z" fill="#e6a95c" stroke="#b8762c" stroke-width="1.5"/>
+                            <path id="dosa-bite-2" d="M95,38 Q125,22 150,42 L135,78 L95,78 Z" fill="#f0b86c" stroke="#b8762c" stroke-width="1.5"/>
+                            <path id="dosa-bite-3" d="M150,42 Q178,48 188,76 L135,78 Z" fill="#df9d4c" stroke="#b8762c" stroke-width="1.5"/>
+                            <circle id="dosa-bite-4" cx="110" cy="78" r="14" fill="#fff5e6" stroke="#e8b4b8" stroke-width="1.5"/>
+                        </svg>
+                        <p id="dosa-done-msg" class="hidden text-xs text-gold font-medium mt-1">Delicious! Sab khatam 😋</p>
+                    </div>
+
+                    <!-- Kaju Katli Card -->
+                    <div id="kaju-katli-card" role="button" tabindex="0"
+                        class="cursor-pointer rounded-2xl p-4 bg-white/[0.06] border border-gold/35 hover:border-gold/70 hover:bg-white/[0.1] transition flex flex-col items-center">
+                        <h3 class="font-serif text-lg text-gold mb-1">Kaju Katli 💎</h3>
+                        <p id="kaju-status" class="text-[11px] text-rose-100/85 mb-2">Pieces left: 4 — Tap to eat! 💎</p>
+                        <svg viewBox="0 0 220 110" class="w-48 h-24">
+                            <!-- Plate -->
+                            <ellipse cx="110" cy="82" rx="95" ry="20" fill="rgba(247,214,217,0.18)" stroke="#e8b4b8" stroke-width="2"/>
+                            <!-- 4 Diamond Kaju Katli Pieces -->
+                            <polygon id="kaju-bite-1" points="65,45 88,65 65,85 42,65" fill="#f5f0e6" stroke="#d4c7b0" stroke-width="2"/>
+                            <polygon id="kaju-bite-2" points="110,32 133,52 110,72 87,52" fill="#fffdf7" stroke="#d4c7b0" stroke-width="2"/>
+                            <polygon id="kaju-bite-3" points="155,45 178,65 155,85 132,65" fill="#f2ece0" stroke="#d4c7b0" stroke-width="2"/>
+                            <polygon id="kaju-bite-4" points="110,56 132,76 110,96 88,76" fill="#fcf8ee" stroke="#e5d4a8" stroke-width="2"/>
+                        </svg>
+                        <p id="kaju-done-msg" class="hidden text-xs text-gold font-medium mt-1">So sweet! Bilkul aapki tarah 💖</p>
+                    </div>
+                </div>
+
+                <p id="food-feedback" class="text-xs sm:text-sm text-gold font-medium mb-4 opacity-0 transition-opacity duration-500">
+                    Yayyy! Pet bhar gaya na? Ab ek aakhri sawaal… ✨
+                </p>
+
+                <!-- Navigate to Step 11 (2027 Romantic Question) -->
+                <button id="open-step11-btn" type="button" disabled
+                    class="w-full py-4 px-6 rounded-full font-medium text-sm sm:text-base text-white/60 bg-white/10 border border-gold/25 flex items-center justify-center gap-2 cursor-not-allowed opacity-60 transition-all duration-300">
+                    <span>Pehle Dono Treats Finish Kijiye 😋🍽️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- STEP 11: LAST PAGE - 2027 ROMANTIC QUESTION    -->
+        <!-- ============================================== -->
+        <section id="step-11" class="step-section w-full flex-col items-center text-center">
+            <!-- Top Back Navigation -->
+            <div class="w-full flex items-center justify-start mb-4">
+                <button id="back-to-food-btn" type="button"
+                    class="glass-card px-4 py-2 rounded-full text-xs text-blush hover:text-gold border border-gold/35 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
+                    <span>← Back to Treats</span>
+                </button>
+            </div>
+
+            <div class="glass-card rounded-[2rem] p-7 sm:p-9 w-full relative overflow-hidden border border-gold/45 bg-gradient-to-b from-[#2a1238]/80 via-[#220b26]/90 to-[#120618]/95 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+                <span class="twinkle-star absolute top-4 left-5 text-gold text-sm pointer-events-none">✦</span>
+                <span class="twinkle-star absolute top-8 right-6 text-pink-300 text-sm pointer-events-none" style="animation-delay: 0.6s;">💖</span>
+                <span class="twinkle-star absolute bottom-8 left-6 text-blush text-xs pointer-events-none" style="animation-delay: 1.2s;">✨</span>
+
+                <div class="inline-block px-4 py-1 rounded-full bg-white/10 border border-gold/35 text-gold text-[10px] tracking-[0.22em] uppercase mb-4">
+                    One Last Question • 2027 ✨
+                </div>
+
+                <div class="text-5xl mb-4 animate-heartbeat">🎆❤️</div>
+
+                <!-- 2027 Romantic Question Card -->
+                <div id="proposal-2027-card" class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-rose-500/20 via-purple-900/40 to-amber-300/15 border border-gold/45 shadow-[0_0_30px_rgba(245,208,138,0.18)] relative overflow-hidden">
+                    <p class="font-serif text-base sm:text-lg text-blush leading-relaxed mb-6">
+                        "I never looked at the clock when I was with you—time already knew it wasn't enough. That's why I want to start my very first moment of 2027 with you. Will you be mine?"
+                    </p>
+
+                    <div id="proposal-btn-area" class="relative flex items-center justify-center gap-4 min-h-[72px]">
+                        <button id="yes-2027-btn" type="button"
+                            class="btn-romantic animate-soft-pulse text-white font-semibold text-sm sm:text-base px-8 py-3 rounded-full z-10 shadow-lg">
+                            YES ❤️
+                        </button>
+                        <button id="no-2027-btn" type="button"
+                            class="px-7 py-3 rounded-full font-medium text-sm sm:text-base text-rose-100 bg-white/10 border border-rose-200/40 hover:bg-white/20 transition-transform duration-75 select-none">
+                            NO 🙈
+                        </button>
+                    </div>
+                    <p id="no-tease-msg" class="text-[11px] text-gold/90 mt-3 h-4 opacity-0 transition-opacity duration-300"></p>
+                </div>
+
+                <!-- Navigate to Step 12 (Orchid Flower Finale) -->
+                <button id="open-orchid-btn" type="button"
+                    class="mt-5 w-full py-4 px-6 rounded-full font-medium text-sm sm:text-base text-white btn-romantic animate-soft-pulse flex items-center justify-center gap-2">
+                    <span>Ek Aakhri Phool… Sirf Aapke Liye 🌸✨ →</span>
+                </button>
+
+                <button id="final-replay-btn" type="button"
+                    class="mt-4 px-6 py-2.5 rounded-full text-xs font-medium text-gold bg-white/10 border border-gold/45 hover:bg-white/15 hover:scale-105 active:scale-95 transition">
+                    Replay From Start 🔄
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- STEP 12: FINAL ORCHID FLOWER & BIRTHDAY WISH   -->
+        <!-- ============================================== -->
+        <section id="step-12" class="step-section w-full flex-col items-center text-center">
+            <!-- Top Back Navigation -->
+            <div class="w-full flex items-center justify-start mb-4">
+                <button id="back-to-step11-btn" type="button"
+                    class="glass-card px-4 py-2 rounded-full text-xs text-blush hover:text-gold border border-gold/35 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
+                    <span>← Back</span>
+                </button>
+            </div>
+
+            <div class="glass-card rounded-[2rem] p-7 sm:p-9 w-full relative overflow-hidden border border-gold/45 bg-gradient-to-b from-[#2e1038]/85 via-[#240b2c]/90 to-[#110518]/95 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+                <span class="twinkle-star absolute top-4 left-5 text-gold text-sm pointer-events-none">✦</span>
+                <span class="twinkle-star absolute top-8 right-6 text-pink-300 text-sm pointer-events-none" style="animation-delay: 0.6s;">🌸</span>
+                <span class="twinkle-star absolute bottom-8 left-6 text-blush text-xs pointer-events-none" style="animation-delay: 1.2s;">✨</span>
+
+                <div class="inline-block px-4 py-1 rounded-full bg-white/10 border border-gold/35 text-gold text-[10px] tracking-[0.22em] uppercase mb-3">
+                    A Special Orchid For You 🌸
+                </div>
+
+                <!-- Animated Orchid Flower SVG -->
+                <div class="flex items-center justify-center my-3">
+                    <svg id="orchid-svg" viewBox="0 0 200 200" class="orchid-flower-svg w-48 h-48 sm:w-56 sm:h-56">
+                        <defs>
+                            <radialGradient id="orchidOuterGrad" cx="50%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#fde4f7"/>
+                                <stop offset="55%" stop-color="#e278cf"/>
+                                <stop offset="100%" stop-color="#8b2280"/>
+                            </radialGradient>
+                            <radialGradient id="orchidInnerGrad" cx="50%" cy="40%" r="60%">
+                                <stop offset="0%" stop-color="#fff0fa"/>
+                                <stop offset="50%" stop-color="#f472b6"/>
+                                <stop offset="100%" stop-color="#9d174d"/>
+                            </radialGradient>
+                            <radialGradient id="orchidLabellum" cx="50%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="55%" stop-color="#ec4899"/>
+                                <stop offset="100%" stop-color="#701a75"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Stem & Leaves -->
+                        <path d="M100 120 Q96 158 102 195" fill="none" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M100 162 Q65 152 52 178 Q82 184 100 166 Z" fill="#22c55e" opacity="0.85"/>
+                        <path d="M100 168 Q135 158 148 184 Q118 188 100 172 Z" fill="#16a34a" opacity="0.85"/>
+
+                        <!-- Top Petal -->
+                        <ellipse class="orchid-petal" cx="100" cy="54" rx="22" ry="38" fill="url(#orchidOuterGrad)" stroke="#f5d08a" stroke-width="1"/>
+                        <!-- Bottom Left Petal -->
+                        <ellipse class="orchid-petal" cx="68" cy="128" rx="22" ry="36" transform="rotate(35 68 128)" fill="url(#orchidOuterGrad)" stroke="#f5d08a" stroke-width="1"/>
+                        <!-- Bottom Right Petal -->
+                        <ellipse class="orchid-petal" cx="132" cy="128" rx="22" ry="36" transform="rotate(-35 132 128)" fill="url(#orchidOuterGrad)" stroke="#f5d08a" stroke-width="1"/>
+
+                        <!-- Wide Wing Left Petal -->
+                        <ellipse class="orchid-petal" cx="52" cy="92" rx="38" ry="26" transform="rotate(-12 52 92)" fill="url(#orchidInnerGrad)" stroke="#fde68a" stroke-width="1"/>
+                        <!-- Wide Wing Right Petal -->
+                        <ellipse class="orchid-petal" cx="148" cy="92" rx="38" ry="26" transform="rotate(12 148 92)" fill="url(#orchidInnerGrad)" stroke="#fde68a" stroke-width="1"/>
+
+                        <!-- Orchid Center Labellum (Lip) -->
+                        <path class="orchid-petal" d="M100 84 C84 84 78 106 88 120 C95 130 105 130 112 120 C122 106 116 84 100 84 Z" fill="url(#orchidLabellum)" stroke="#fef08a" stroke-width="1.5"/>
+                        <circle cx="100" cy="100" r="6.5" fill="#fef08a"/>
+                    </svg>
+                </div>
+
+                <!-- Bloom Trigger Button -->
+                <button id="bloom-orchid-btn" type="button"
+                    class="btn-romantic animate-soft-pulse text-white font-medium text-sm sm:text-base px-7 py-3.5 rounded-full w-full flex items-center justify-center gap-2 shadow-lg">
+                    <span>Tap to Bloom the Orchid 🌸✨</span>
+                </button>
+
+                <!-- Animated Wish Box (Reveals on Click) -->
+                <div id="orchid-wish-box" class="mt-5">
+                    <div class="rounded-2xl p-5 bg-white/[0.06] border border-gold/40 shadow-inner">
+                        <h2 class="font-script text-4xl sm:text-5xl text-blush wish-glow-anim leading-tight mb-2">
+                            Happy Birthday<br>Sara Fatma! ❤️
+                        </h2>
+                        <p class="text-xs sm:text-sm text-rose-50/90 font-light leading-relaxed italic">
+                            "Is khoobsurat Orchid ki tarah aapki zindagi hamesha mehakti rahe, khilti rahe, aur aapka har din khushiyon se bhara ho! 🌸✨"
+                        </p>
+                        <p class="font-script text-2xl text-gold mt-3">— Qamruzzaman 💖</p>
+                    </div>
+                </div>
+
+                <button id="orchid-replay-btn" type="button"
+                    class="mt-6 px-6 py-2.5 rounded-full text-xs font-medium text-gold bg-white/10 border border-gold/45 hover:bg-white/15 hover:scale-105 active:scale-95 transition">
+                    Replay From Start 🔄
+                </button>
+
+                <!-- Navigate to Step 13 (Mysterious Question) -->
+                <button id="open-step13-btn" type="button"
+                    class="mt-4 w-full py-3.5 px-6 rounded-full font-medium text-sm text-white btn-romantic animate-soft-pulse flex items-center justify-center gap-2">
+                    <span>One Last Mysterious Question… ☕❤️ →</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- STEP 13: MYSTERIOUS QUESTION (TEA VS ZAMAN)    -->
+        <!-- ============================================== -->
+        <section id="step-13" class="step-section w-full flex-col items-center text-center">
+            <!-- Top Back Navigation -->
+            <div class="w-full flex items-center justify-start mb-4">
+                <button id="back-to-orchid-btn" type="button"
+                    class="glass-card px-4 py-2 rounded-full text-xs text-blush hover:text-gold border border-gold/35 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition">
+                    <span>← Back to Orchid</span>
+                </button>
+            </div>
+
+            <div class="glass-card rounded-[2rem] p-7 sm:p-9 w-full relative overflow-hidden border border-gold/45 bg-gradient-to-b from-[#2e1038]/85 via-[#240b2c]/90 to-[#110518]/95 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+                <span class="twinkle-star absolute top-4 left-5 text-gold text-sm pointer-events-none">✦</span>
+                <span class="twinkle-star absolute top-8 right-6 text-pink-300 text-sm pointer-events-none" style="animation-delay: 0.6s;">💖</span>
+                <span class="twinkle-star absolute bottom-8 left-6 text-blush text-xs pointer-events-none" style="animation-delay: 1.2s;">✨</span>
+
+                <div class="inline-block px-4 py-1 rounded-full bg-white/10 border border-gold/35 text-gold text-[10px] tracking-[0.22em] uppercase mb-4">
+                    The Ultimate Secret Question 🤫
+                </div>
+
+                <div class="text-5xl mb-4 animate-heartbeat">☕❤️</div>
+
+                <h2 class="font-serif text-xl sm:text-2xl text-blush text-glow leading-relaxed mb-6">
+                    "One last mysterious question…<br>Do you like <span class="text-gold">Tea</span> or <span class="text-pink-300">Zzaman</span>?"
+                </h2>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button id="choose-tea-btn" type="button"
+                        class="w-full sm:w-auto px-8 py-3.5 rounded-full font-medium text-sm sm:text-base text-rose-100 bg-white/10 border border-rose-200/40 hover:bg-white/20 hover:scale-105 active:scale-95 transition shadow-lg">
+                        Tea ☕
+                    </button>
+                    <button id="choose-zaman-btn" type="button"
+                        class="w-full sm:w-auto btn-romantic animate-soft-pulse text-white font-semibold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-lg">
+                        Zzaman ❤️
+                    </button>
+                </div>
+
+                <button id="mystery-replay-btn" type="button"
+                    class="mt-7 px-6 py-2.5 rounded-full text-xs font-medium text-gold bg-white/10 border border-gold/45 hover:bg-white/15 hover:scale-105 active:scale-95 transition">
+                    Replay From Start 🔄
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Mysterious Question Pop-up Modal -->
+    <div id="modal-mystery" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/70 backdrop-blur-md p-4">
+        <div class="glass-card rounded-[2rem] p-7 sm:p-9 max-w-sm w-full text-center relative overflow-hidden border border-gold/60 shadow-[0_0_55px_rgba(232,106,146,0.45)]">
+            <div id="mystery-modal-emoji" class="text-6xl mb-3 animate-heartbeat">❤️</div>
+            <h3 id="mystery-modal-title" class="font-script text-4xl sm:text-5xl text-blush text-glow mb-3">
+                Of course, always me!
+            </h3>
+            <p id="mystery-modal-desc" class="text-xs sm:text-sm text-rose-50/95 font-light leading-relaxed mb-6">
+                I knew it! Thank you for choosing me over tea! ❤️
+            </p>
+            <button id="close-modal-mystery" type="button"
+                class="btn-romantic text-white font-medium text-xs sm:text-sm px-7 py-2.5 rounded-full">
+                Okay, Smile! 😊
+            </button>
+        </div>
+    </div>
+
+    <!-- Romantic 2027 YES Pop-up Modal -->
+    <div id="modal-2027" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/70 backdrop-blur-md p-4">
+        <div class="glass-card rounded-[2rem] p-7 sm:p-9 max-w-sm w-full text-center relative overflow-hidden border border-gold/60 shadow-[0_0_55px_rgba(232,106,146,0.45)]">
+            <span class="twinkle-star absolute top-4 left-5 text-gold text-sm pointer-events-none">✦</span>
+            <span class="twinkle-star absolute top-6 right-5 text-pink-300 text-sm pointer-events-none" style="animation-delay: 0.7s;">💖</span>
+            <span class="twinkle-star absolute bottom-5 left-6 text-blush text-xs pointer-events-none" style="animation-delay: 1.3s;">✨</span>
+
+            <div class="text-6xl mb-3 animate-heartbeat">🎆💖</div>
+            <p class="text-[10px] uppercase tracking-[0.25em] text-gold mb-1">Welcome 2027 Together</p>
+            <h3 class="font-script text-4xl sm:text-5xl text-blush text-glow mb-3">
+                Forever Starts Now!
+            </h3>
+            <p class="text-xs sm:text-sm text-rose-50/95 font-light leading-relaxed mb-6">
+                Thank you for saying <strong class="text-gold font-semibold">YES</strong>, Sara Fatma! ❤️<br>
+                2027 ka pehla lamha, aur uske baad ke har saal, sirf aapke naam. Happy New Year &amp; Happy Birthday, meri sabse khaas! ✨
+            </p>
+            <p class="font-script text-2xl text-gold mb-5">— Qamruzzaman 💌</p>
+            <button id="close-modal-2027" type="button"
+                class="btn-romantic text-white font-medium text-xs sm:text-sm px-7 py-2.5 rounded-full">
+                Close &amp; Keep Smiling 😊
+            </button>
+        </div>
+    </div>
+
+    <!-- Closing Toast Message -->
+    <div id="toast-msg"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 z-50 w-[92%] max-w-sm glass-card border-gold/50 rounded-2xl px-5 py-4 text-center shadow-2xl pointer-events-none">
+        <p class="text-sm font-medium text-blush leading-snug">
+            Happy Birthday Once Again, Sara Fatma!<br>
+            <span class="text-gold">Love you forever — Qamruzzaman ❤️</span>
+        </p>
+    </div>
+
+    <script>
+        /* ===================================================
+           0. PASSWORD LOCK SCREEN (Secret: 20-12-2026)
+        =================================================== */
+        const lockScreen = document.getElementById('lock-screen');
+        const lockCard = document.getElementById('lock-card');
+        const lockForm = document.getElementById('lock-form');
+        const lockInput = document.getElementById('lock-input');
+        const lockError = document.getElementById('lock-error');
+
+        if (lockForm && lockScreen && lockInput) {
+            lockForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const cleaned = lockInput.value.trim().replace(/[\/\.\s]/g, '-');
+                if (cleaned === '20-12-2026' || cleaned === '20122026') {
+                    if (lockError) lockError.style.opacity = '0';
+                    burstConfetti(85);
+                    playTone(659.25, 0.45);
+                    lockScreen.style.opacity = '0';
+                    lockScreen.style.pointerEvents = 'none';
+                    setTimeout(() => {
+                        lockScreen.style.display = 'none';
+                    }, 700);
+                } else {
+                    if (lockError) lockError.style.opacity = '1';
+                    if (lockCard) {
+                        lockCard.classList.remove('shake-error');
+                        void lockCard.offsetWidth;
+                        lockCard.classList.add('shake-error');
+                    }
+                    lockInput.focus();
+                }
+            });
+        }
+
+        /* ===================================================
+           1. SOFT ROMANTIC MELODY (Web Audio API)
+           No external audio URLs needed!
+        =================================================== */
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyTimer = null;
+        let isMuted = false;
+
+        // Gentle music-box notes inspired by "Happy Birthday" in a dreamy tempo
+        const melodyNotes = [
+            { f: 392.00, d: 0.45 }, { f: 392.00, d: 0.35 }, { f: 440.00, d: 0.75 }, { f: 392.00, d: 0.75 }, { f: 523.25, d: 0.75 }, { f: 493.88, d: 1.25 },
+            { f: 392.00, d: 0.45 }, { f: 392.00, d: 0.35 }, { f: 440.00, d: 0.75 }, { f: 392.00, d: 0.75 }, { f: 587.33, d: 0.75 }, { f: 523.25, d: 1.25 },
+            { f: 392.00, d: 0.45 }, { f: 392.00, d: 0.35 }, { f: 783.99, d: 0.75 }, { f: 659.25, d: 0.75 }, { f: 523.25, d: 0.75 }, { f: 493.88, d: 0.75 }, { f: 440.00, d: 1.1 },
+            { f: 698.46, d: 0.45 }, { f: 698.46, d: 0.35 }, { f: 659.25, d: 0.75 }, { f: 523.25, d: 0.75 }, { f: 587.33, d: 0.75 }, { f: 523.25, d: 1.6 }
+        ];
+
+        function playTone(freq, duration) {
+            if (!audioCtx || isMuted) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                // Soft music-box envelope
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.065, audioCtx.currentTime + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration + 0.05);
+            } catch (e) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        function startMelody() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (isPlaying) return;
+            isPlaying = true;
+            updateMusicIcon();
+
+            let index = 0;
+            function nextNote() {
+                if (!isPlaying) return;
+                const note = melodyNotes[index];
+                playTone(note.f, note.d);
+                index = (index + 1) % melodyNotes.length;
+                melodyTimer = setTimeout(nextNote, note.d * 1000 + 80);
+            }
+            nextNote();
+        }
+
+        function updateMusicIcon() {
+            const icon = document.getElementById('music-icon');
+            if (icon) {
+                icon.textContent = (isPlaying && !isMuted) ? '🎵' : '🔇';
+            }
+        }
+
+        function pauseBackgroundMelody() {
+            if (isPlaying) {
+                isPlaying = false;
+                if (melodyTimer) {
+                    clearTimeout(melodyTimer);
+                    melodyTimer = null;
+                }
+                updateMusicIcon();
+            }
+        }
+
+        const musicToggleBtn = document.getElementById('music-toggle');
+        if (musicToggleBtn) {
+            musicToggleBtn.addEventListener('click', () => {
+                if (!isPlaying) {
+                    isMuted = false;
+                    startMelody();
+                } else {
+                    isMuted = !isMuted;
+                    updateMusicIcon();
+                }
+            });
+        }
+
+        /* ===================================================
+           2. BACKGROUND & FX CANVASES (Bokeh, Hearts, Confetti)
+        =================================================== */
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const fxCanvas = document.getElementById('fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
+
+        let bgParticles = [];
+        let fxParticles = [];
+
+        function resizeCanvases() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+        }
+
+        function initBgParticles() {
+            bgParticles = [];
+            const count = Math.min(36, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+            for (let i = 0; i < count; i++) {
+                bgParticles.push({
+                    x: Math.random() * bgCanvas.width,
+                    y: Math.random() * bgCanvas.height,
+                    r: Math.random() * 2.6 + 1,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: -Math.random() * 0.45 - 0.15,
+                    alpha: Math.random() * 0.55 + 0.2,
+                    color: Math.random() > 0.4 ? '245, 208, 138' : '247, 214, 217'
+                });
+            }
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            for (const p of bgParticles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.y < -10) {
+                    p.y = bgCanvas.height + 10;
+                    p.x = Math.random() * bgCanvas.width;
+                }
+                if (p.x < -10) p.x = bgCanvas.width + 10;
+                if (p.x > bgCanvas.width + 10) p.x = -10;
+
+                bgCtx.beginPath();
+                bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                bgCtx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+                bgCtx.fill();
+            }
+            requestAnimationFrame(animateBg);
+        }
+
+        function burstConfetti(amount = 65) {
+            const colors = ['#f5d08a', '#f7d6d9', '#e86a92', '#ff9ab8', '#fff5f7'];
+            for (let i = 0; i < amount; i++) {
+                fxParticles.push({
+                    x: fxCanvas.width / 2 + (Math.random() - 0.5) * 140,
+                    y: fxCanvas.height / 2 + (Math.random() - 0.5) * 80,
+                    vx: (Math.random() - 0.5) * 10,
+                    vy: -Math.random() * 11 - 3,
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    gravity: 0.24,
+                    alpha: 1,
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.2
+                });
+            }
+        }
+
+        function animateFx() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+            for (let i = fxParticles.length - 1; i >= 0; i--) {
+                const p = fxParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.vRot;
+                p.alpha -= 0.012;
+
+                if (p.alpha <= 0) {
+                    fxParticles.splice(i, 1);
+                    continue;
+                }
+
+                fxCtx.save();
+                fxCtx.translate(p.x, p.y);
+                fxCtx.rotate(p.rotation);
+                fxCtx.globalAlpha = p.alpha;
+                fxCtx.fillStyle = p.color;
+                fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                fxCtx.restore();
+            }
+            requestAnimationFrame(animateFx);
+        }
+
+        /* ===================================================
+           3. STEP NAVIGATION
+        =================================================== */
+        function goToStep(stepNum) {
+            document.querySelectorAll('.step-section').forEach(sec => {
+                sec.classList.remove('visible');
+                setTimeout(() => {
+                    if (!sec.classList.contains('visible')) {
+                        sec.classList.remove('active');
+                    }
+                }, 400);
+            });
+
+            const target = document.getElementById(`step-${stepNum}`);
+            if (target) {
+                setTimeout(() => {
+                    target.classList.add('active');
+                    requestAnimationFrame(() => target.classList.add('visible'));
+                }, 410);
+            }
+
+            document.body.classList.toggle('kiss-mode', stepNum === 5);
+            document.body.classList.toggle('memory-mode', stepNum >= 6);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Step 1 -> Step 2
+        const openSurpriseBtn = document.getElementById('open-surprise-btn');
+        if (openSurpriseBtn) {
+            openSurpriseBtn.addEventListener('click', () => {
+                startMelody();
+                burstConfetti(55);
+                goToStep(2);
+            });
+        }
+
+        // Step 2: Blow Candles -> Step 3
+        let candlesBlown = false;
+        const blowCandleBtn = document.getElementById('blow-candle-btn');
+        if (blowCandleBtn) {
+            blowCandleBtn.addEventListener('click', () => {
+                if (!candlesBlown) {
+                    candlesBlown = true;
+                    document.querySelectorAll('.candle').forEach(c => c.classList.add('out'));
+                    const wishFeedback = document.getElementById('wish-feedback');
+                    if (wishFeedback) wishFeedback.style.opacity = '1';
+                    burstConfetti(80);
+                    blowCandleBtn.innerHTML = '<span>Open Your Love Letter 💌</span>';
+                } else {
+                    goToStep(3);
+                }
+            });
+        }
+
+        // Step 3: Open Envelope -> Step 4
+        const envelopeTrigger = document.getElementById('envelope-trigger');
+        if (envelopeTrigger) {
+            envelopeTrigger.addEventListener('click', () => {
+                envelopeTrigger.style.display = 'none';
+                const letterContent = document.getElementById('letter-content');
+                if (letterContent) letterContent.classList.add('open');
+                burstConfetti(35);
+            });
+        }
+
+        const toCardsBtn = document.getElementById('to-cards-btn');
+        if (toCardsBtn) {
+            toCardsBtn.addEventListener('click', () => {
+                goToStep(4);
+            });
+        }
+
+        // Step 4: Hug & Kisses Toast
+        const toastMsg = document.getElementById('toast-msg');
+        let toastTimer = null;
+        const hugBtn = document.getElementById('hug-btn');
+        if (hugBtn && toastMsg) {
+            hugBtn.addEventListener('click', () => {
+                burstConfetti(90);
+                toastMsg.classList.remove('translate-y-24', 'opacity-0');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastMsg.classList.add('translate-y-24', 'opacity-0');
+                }, 3800);
+            });
+        }
+
+        // Step 4 -> Step 5 (Dedicated Kiss Page)
+        const openJustForYouBtn = document.getElementById('open-just-for-you-btn');
+        if (openJustForYouBtn) {
+            openJustForYouBtn.addEventListener('click', () => {
+                goToStep(5);
+            });
+        }
+
+        // Step 5 -> Back to Step 4
+        const backToCardBtn = document.getElementById('back-to-card-btn');
+        if (backToCardBtn) {
+            backToCardBtn.addEventListener('click', () => {
+                goToStep(4);
+            });
+        }
+
+        // Step 5 -> Step 6 (Hamari Wo Pehli Raat)
+        const openMemoryPageBtn = document.getElementById('open-memory-page-btn');
+        if (openMemoryPageBtn) {
+            openMemoryPageBtn.addEventListener('click', () => {
+                goToStep(6);
+            });
+        }
+
+        // Step 6 -> Back to Step 5 (Kiss Page)
+        const backToKissBtn = document.getElementById('back-to-kiss-btn');
+        if (backToKissBtn) {
+            backToKissBtn.addEventListener('click', () => {
+                const romanticVid = document.getElementById('romantic-video');
+                if (romanticVid && !romanticVid.paused) {
+                    romanticVid.pause();
+                }
+                resetVideo1Card();
+                goToStep(5);
+            });
+        }
+
+        // Step 5: Interactive Heart Pad
+        const rosyFlash = document.getElementById('rosy-flash');
+        function spawnFloatingKiss(x, y) {
+            const emojis = ['❤️', '💖', '💕', '💗', '💓', '✨'];
+            for (let i = 0; i < 6; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-kiss';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                el.style.fontSize = `${Math.random() * 18 + 20}px`;
+                el.style.setProperty('--drift-x', `${(Math.random() - 0.5) * 140}px`);
+                el.style.setProperty('--rise', `${Math.random() * 120 + 180}px`);
+                el.style.setProperty('--rot', `${(Math.random() - 0.5) * 40}deg`);
+                el.style.setProperty('--rot-end', `${(Math.random() - 0.5) * 60}deg`);
+                el.style.setProperty('--dur', `${Math.random() * 0.8 + 1.5}s`);
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 2400);
+            }
+        }
+        const kissBtn = document.getElementById('tap-to-kiss-btn');
+        const kissCountNum = document.getElementById('kiss-count-num');
+        const kissCounterBadge = document.getElementById('kiss-counter-badge');
+        const kissMessageText = document.getElementById('kiss-message-text');
+        const kissMessages = [
+            "Ek pyaara sa dil, sirf meri Sara Fatma ke naam! ❤️",
+            "Kaash main abhi aapke paas hota aur ye saari baatein saamne se kehta... 💖",
+            "Har tap par mera dil aapke aur kareeb aa raha hai. 💕",
+            "Aapki muskaan meri sabse badi kamzori hai... ✨",
+            "Happy Birthday meri sabse khaas! Hamesha aise hi muskuraate rahiye. 💗"
+        ];
+        let kissCount = 0;
+
+        if (kissBtn) {
+            kissBtn.addEventListener('click', (e) => {
+                kissCount++;
+                if (kissCountNum) kissCountNum.textContent = kissCount;
+                if (kissCounterBadge) {
+                    kissCounterBadge.classList.remove('counter-bounce');
+                    void kissCounterBadge.offsetWidth;
+                    kissCounterBadge.classList.add('counter-bounce');
+                }
+                if (kissMessageText) {
+                    kissMessageText.textContent = `"${kissMessages[(kissCount - 1) % kissMessages.length]}"`;
+                }
+                const rect = kissBtn.getBoundingClientRect();
+                const cx = e.clientX || rect.left + rect.width / 2;
+                const cy = e.clientY || rect.top + rect.height / 2;
+                spawnFloatingKiss(cx, cy);
+                burstConfetti(28);
+                if (rosyFlash) {
+                    rosyFlash.classList.remove('flash');
+                    void rosyFlash.offsetWidth;
+                    rosyFlash.classList.add('flash');
+                }
+                // Show glowing heart pop-up on every single tap
+                const heartPopup = document.createElement('div');
+                heartPopup.style.cssText = `
+                    position: fixed; left: ${cx}px; top: ${cy - 20}px;
+                    transform: translate(-50%, -50%) scale(0.4);
+                    z-index: 90; pointer-events: none;
+                    font-size: 3.5rem;
+                    filter: drop-shadow(0 0 22px rgba(255, 92, 141, 0.95));
+                    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+                    opacity: 1;
+                `;
+                heartPopup.textContent = '💖';
+                document.body.appendChild(heartPopup);
+                requestAnimationFrame(() => {
+                    heartPopup.style.transform = 'translate(-50%, -140%) scale(1.45)';
+                    heartPopup.style.opacity = '0';
+                });
+                setTimeout(() => heartPopup.remove(), 700);
+                playTone(587.33, 0.25);
+            });
+        }
+
+        // Step 6: Tap to Reveal 'Hamari Wo Pehli Raat'
+        const memorySealedCard = document.getElementById('memory-sealed-card');
+        const memoryRevealedCard = document.getElementById('memory-revealed-card');
+        function revealMemoryCard() {
+            if (!memorySealedCard || !memoryRevealedCard) return;
+            if (memoryRevealedCard.classList.contains('open')) return;
+            playTone(523.25, 0.45);
+            burstConfetti(70);
+            if (rosyFlash) {
+                rosyFlash.classList.remove('flash');
+                void rosyFlash.offsetWidth;
+                rosyFlash.classList.add('flash');
+            }
+            memorySealedCard.classList.add('revealed-hide');
+            setTimeout(() => {
+                memorySealedCard.style.display = 'none';
+                memoryRevealedCard.style.display = 'block';
+                requestAnimationFrame(() => memoryRevealedCard.classList.add('open'));
+            }, 350);
+        }
+        if (memorySealedCard) {
+            memorySealedCard.addEventListener('click', revealMemoryCard);
+            memorySealedCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    revealMemoryCard();
+                }
+            });
+        }
+
+        const replayStarlightBtn = document.getElementById('replay-starlight-btn');
+        if (replayStarlightBtn) {
+            replayStarlightBtn.addEventListener('click', () => burstConfetti(80));
+        }
+
+        const returnStartBtn = document.getElementById('return-start-btn');
+        if (returnStartBtn) {
+            returnStartBtn.addEventListener('click', () => {
+                resetAllAndGoStart();
+            });
+        }
+
+        // Step 6 -> Step 7 (First Video Page)
+        const openVideoPageBtn = document.getElementById('open-video-page-btn');
+        if (openVideoPageBtn) {
+            openVideoPageBtn.addEventListener('click', () => {
+                resetVideo1Card();
+                goToStep(7);
+            });
+        }
+
+        const backToMemoryBtn = document.getElementById('back-to-memory-btn');
+        if (backToMemoryBtn) {
+            backToMemoryBtn.addEventListener('click', () => {
+                const v1 = document.getElementById('romantic-video');
+                if (v1 && !v1.paused) v1.pause();
+                resetVideo1Card();
+                goToStep(6);
+            });
+        }
+
+        // Reset helpers so "Tap to Open" re-appears every time you revisit
+        function resetMemoryCard() {
+            if (!memorySealedCard || !memoryRevealedCard) return;
+            memoryRevealedCard.classList.remove('open');
+            memoryRevealedCard.style.display = 'none';
+            memorySealedCard.style.display = 'flex';
+            memorySealedCard.classList.remove('revealed-hide');
+        }
+
+        function resetVideo1Card() {
+            const v1 = document.getElementById('romantic-video');
+            if (v1 && !v1.paused) v1.pause();
+            if (!videoSealedCard || !videoRevealedWrapper) return;
+            videoRevealedWrapper.classList.remove('open');
+            videoRevealedWrapper.style.display = 'none';
+            videoSealedCard.style.display = 'flex';
+            videoSealedCard.classList.remove('revealed-hide');
+        }
+
+        function resetVideo2Card() {
+            const v2 = document.getElementById('romantic-video-2');
+            if (v2 && !v2.paused) v2.pause();
+            if (!video2SealedCard || !video2RevealedWrapper) return;
+            video2RevealedWrapper.classList.add('opacity-0');
+            video2RevealedWrapper.classList.add('hidden');
+            video2SealedCard.style.display = 'flex';
+            video2SealedCard.classList.remove('revealed-hide');
+        }
+
+        function resetSongCard() {
+            const song = document.getElementById('romantic-song-audio');
+            if (song && !song.paused) song.pause();
+            if (!songSealedCard || !songRevealedWrapper) return;
+            songRevealedWrapper.classList.add('opacity-0');
+            songRevealedWrapper.classList.add('hidden');
+            songSealedCard.style.display = 'flex';
+            songSealedCard.classList.remove('revealed-hide');
+        }
+
+        function resetAllAndGoStart() {
+            candlesBlown = false;
+            document.querySelectorAll('.candle').forEach(c => c.classList.remove('out'));
+            const wishFeedback = document.getElementById('wish-feedback');
+            if (wishFeedback) wishFeedback.style.opacity = '0';
+            if (blowCandleBtn) {
+                blowCandleBtn.innerHTML = '<span>Make a Wish &amp; Blow Candles 🕯️</span>';
+            }
+
+            if (envelopeTrigger) envelopeTrigger.style.display = 'flex';
+            const letterContent = document.getElementById('letter-content');
+            if (letterContent) letterContent.classList.remove('open');
+
+            document.querySelectorAll('.flip-card').forEach(fc => fc.classList.remove('flipped'));
+
+            kissCount = 0;
+            if (kissCountNum) kissCountNum.textContent = '0';
+
+            resetMemoryCard();
+            resetVideo1Card();
+            resetVideo2Card();
+            resetSongCard();
+            resetFoodTreats();
+
+            if (no2027Btn) {
+                const proposalBtnArea = document.getElementById('proposal-btn-area');
+                if (proposalBtnArea && no2027Btn.parentElement !== proposalBtnArea) {
+                    proposalBtnArea.appendChild(no2027Btn);
+                }
+                no2027Btn.style.transform = '';
+                no2027Btn.style.position = '';
+                no2027Btn.style.left = '';
+                no2027Btn.style.top = '';
+                no2027Btn.style.zIndex = '';
+            }
+            if (noTeaseMsg) noTeaseMsg.style.opacity = '0';
+            if (modal2027) {
+                modal2027.classList.add('hidden');
+                modal2027.classList.remove('flex');
+            }
+
+            // Reset Step 12 Orchid Flower
+            const orchidSvgReset = document.getElementById('orchid-svg');
+            const orchidWishReset = document.getElementById('orchid-wish-box');
+            const bloomBtnReset = document.getElementById('bloom-orchid-btn');
+            if (orchidSvgReset) orchidSvgReset.classList.remove('bloomed');
+            if (orchidWishReset) orchidWishReset.classList.remove('show');
+            if (bloomBtnReset) {
+                bloomBtnReset.innerHTML = '<span>Tap to Bloom the Orchid 🌸✨</span>';
+                bloomBtnReset.classList.remove('hidden');
+            }
+
+            // Show Password Lock Screen again on Replay
+            if (lockScreen) {
+                lockScreen.style.display = 'flex';
+                lockScreen.style.pointerEvents = 'auto';
+                requestAnimationFrame(() => {
+                    lockScreen.style.opacity = '1';
+                });
+            }
+            if (lockInput) lockInput.value = '';
+            if (lockError) lockError.style.opacity = '0';
+
+            goToStep(1);
+        }
+
+        const replayBtn = document.getElementById('replay-btn');
+        if (replayBtn) {
+            replayBtn.addEventListener('click', resetAllAndGoStart);
+        }
+
+        // Step 7: Sealed Card & First Video Controls
+        const videoSealedCard = document.getElementById('video-sealed-card');
+        const videoRevealedWrapper = document.getElementById('video-revealed-wrapper');
+        const heartReflectOverlay = document.getElementById('heart-reflect-overlay');
+        function revealFirstVideo() {
+            if (!videoSealedCard || !videoRevealedWrapper) return;
+            if (videoRevealedWrapper.classList.contains('open')) return;
+            playTone(659.25, 0.55);
+            burstConfetti(80);
+            if (heartReflectOverlay) heartReflectOverlay.classList.add('active');
+            videoSealedCard.classList.add('revealed-hide');
+            setTimeout(() => {
+                videoSealedCard.style.display = 'none';
+                videoRevealedWrapper.style.display = 'block';
+                requestAnimationFrame(() => videoRevealedWrapper.classList.add('open'));
+            }, 600);
+            setTimeout(() => {
+                if (heartReflectOverlay) heartReflectOverlay.classList.remove('active');
+            }, 1500);
+        }
+        if (videoSealedCard) {
+            videoSealedCard.addEventListener('click', revealFirstVideo);
+            videoSealedCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    revealFirstVideo();
+                }
+            });
+        }
+
+        const romanticVideo = document.getElementById('romantic-video');
+        const videoPlayOverlay = document.getElementById('video-play-overlay');
+        const videoPlayBtn = document.getElementById('video-play-btn');
+        const videoPlayIcon = document.getElementById('video-play-icon');
+        const videoPlayText = document.getElementById('video-play-text');
+        const videoMuteBtn = document.getElementById('video-mute-btn');
+        const videoMuteIcon = document.getElementById('video-mute-icon');
+        const videoErrorHint = document.getElementById('video-error-hint');
+
+        function formatMediaTime(sec) {
+            const s = Math.max(0, Math.floor(sec || 0));
+            return `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, '0')}`;
+        }
+
+        if (romanticVideo) {
+            const v1Seek = document.getElementById('v1-seek');
+            const v1Cur = document.getElementById('v1-cur');
+            const v1Dur = document.getElementById('v1-dur');
+            const v1Back10 = document.getElementById('v1-back10');
+            const v1Fwd10 = document.getElementById('v1-fwd10');
+
+            const toggleV1 = () => {
+                if (romanticVideo.paused) {
+                    pauseBackgroundMelody();
+                    romanticVideo.play().catch(() => {});
+                } else {
+                    romanticVideo.pause();
+                }
+            };
+            if (videoPlayOverlay) videoPlayOverlay.addEventListener('click', toggleV1);
+            if (videoPlayBtn) videoPlayBtn.addEventListener('click', toggleV1);
+            if (v1Back10) v1Back10.addEventListener('click', () => { romanticVideo.currentTime = Math.max(0, romanticVideo.currentTime - 10); });
+            if (v1Fwd10) v1Fwd10.addEventListener('click', () => { romanticVideo.currentTime = Math.min(romanticVideo.duration || 0, romanticVideo.currentTime + 10); });
+            if (v1Seek) {
+                v1Seek.addEventListener('input', () => {
+                    if (romanticVideo.duration) {
+                        romanticVideo.currentTime = (parseFloat(v1Seek.value) / 100) * romanticVideo.duration;
+                    }
+                });
+            }
+            romanticVideo.addEventListener('timeupdate', () => {
+                if (v1Cur) v1Cur.textContent = formatMediaTime(romanticVideo.currentTime);
+                if (v1Seek && romanticVideo.duration) {
+                    v1Seek.value = (romanticVideo.currentTime / romanticVideo.duration) * 100;
+                }
+            });
+            romanticVideo.addEventListener('play', () => {
+                pauseBackgroundMelody();
+                if (videoPlayOverlay) videoPlayOverlay.style.opacity = '0';
+                if (videoPlayOverlay) videoPlayOverlay.style.pointerEvents = 'none';
+                if (videoPlayIcon) videoPlayIcon.textContent = '⏸';
+                if (videoPlayText) videoPlayText.textContent = 'Pause';
+            });
+            romanticVideo.addEventListener('pause', () => {
+                if (videoPlayOverlay) videoPlayOverlay.style.opacity = '1';
+                if (videoPlayOverlay) videoPlayOverlay.style.pointerEvents = 'auto';
+                if (videoPlayIcon) videoPlayIcon.textContent = '▶';
+                if (videoPlayText) videoPlayText.textContent = 'Play';
+            });
+            romanticVideo.addEventListener('error', () => {
+                if (videoErrorHint) videoErrorHint.classList.remove('hidden');
+            });
+            romanticVideo.addEventListener('loadedmetadata', () => {
+                if (videoErrorHint) videoErrorHint.classList.add('hidden');
+                if (v1Dur) v1Dur.textContent = formatMediaTime(romanticVideo.duration);
+            });
+            if (videoMuteBtn) {
+                videoMuteBtn.addEventListener('click', () => {
+                    romanticVideo.muted = !romanticVideo.muted;
+                    if (videoMuteIcon) videoMuteIcon.textContent = romanticVideo.muted ? '🔇' : '🔊';
+                });
+            }
+            const localVideoPicker = document.getElementById('local-video-picker');
+            if (localVideoPicker) {
+                localVideoPicker.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) {
+                        romanticVideo.src = URL.createObjectURL(file);
+                        romanticVideo.load();
+                        if (videoErrorHint) videoErrorHint.classList.add('hidden');
+                        pauseBackgroundMelody();
+                        romanticVideo.play().catch(() => {});
+                    }
+                });
+            }
+        }
+
+        // Step 7 -> Step 8 (Second Video Page)
+        const openVideo2PageBtn = document.getElementById('open-video2-page-btn');
+        if (openVideo2PageBtn) {
+            openVideo2PageBtn.addEventListener('click', () => {
+                if (romanticVideo && !romanticVideo.paused) romanticVideo.pause();
+                resetVideo2Card();
+                goToStep(8);
+            });
+        }
+
+        const backToVideo1Btn = document.getElementById('back-to-video1-btn');
+        if (backToVideo1Btn) {
+            backToVideo1Btn.addEventListener('click', () => {
+                const v2 = document.getElementById('romantic-video-2');
+                if (v2 && !v2.paused) v2.pause();
+                resetVideo1Card();
+                goToStep(7);
+            });
+        }
+
+        // Step 8: Sealed Card & Couple Emoji Reveal
+        const video2SealedCard = document.getElementById('video2-sealed-card');
+        const video2RevealedWrapper = document.getElementById('video2-revealed-wrapper');
+        const coupleReflectOverlay = document.getElementById('couple-reflect-overlay');
+        function revealSecondVideo() {
+            if (!video2SealedCard || !video2RevealedWrapper) return;
+            if (!video2RevealedWrapper.classList.contains('hidden')) return;
+            playTone(659.25, 0.55);
+            burstConfetti(80);
+            if (coupleReflectOverlay) coupleReflectOverlay.classList.add('active');
+            video2SealedCard.classList.add('revealed-hide');
+            setTimeout(() => {
+                video2SealedCard.style.display = 'none';
+                video2RevealedWrapper.classList.remove('hidden');
+                requestAnimationFrame(() => video2RevealedWrapper.classList.remove('opacity-0'));
+            }, 650);
+            setTimeout(() => {
+                if (coupleReflectOverlay) coupleReflectOverlay.classList.remove('active');
+            }, 1550);
+        }
+        if (video2SealedCard) {
+            video2SealedCard.addEventListener('click', revealSecondVideo);
+            video2SealedCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    revealSecondVideo();
+                }
+            });
+        }
+
+        const romanticVideo2 = document.getElementById('romantic-video-2');
+        const video2ErrorHint = document.getElementById('video2-error-hint');
+
+        if (romanticVideo2) {
+            const v2Seek = document.getElementById('v2-seek');
+            const v2Cur = document.getElementById('v2-cur');
+            const v2Dur = document.getElementById('v2-dur');
+            const v2Back10 = document.getElementById('v2-back10');
+            const v2Fwd10 = document.getElementById('v2-fwd10');
+            const v2PlayBtn = document.getElementById('v2-play-btn');
+            const v2PlayIcon = document.getElementById('v2-play-icon');
+            const v2PlayText = document.getElementById('v2-play-text');
+            const v2MuteBtn = document.getElementById('v2-mute-btn');
+            const v2MuteIcon = document.getElementById('v2-mute-icon');
+
+            if (v2PlayBtn) {
+                v2PlayBtn.addEventListener('click', () => {
+                    if (romanticVideo2.paused) {
+                        pauseBackgroundMelody();
+                        romanticVideo2.play().catch(() => {});
+                    } else {
+                        romanticVideo2.pause();
+                    }
+                });
+            }
+            if (v2Back10) v2Back10.addEventListener('click', () => { romanticVideo2.currentTime = Math.max(0, romanticVideo2.currentTime - 10); });
+            if (v2Fwd10) v2Fwd10.addEventListener('click', () => { romanticVideo2.currentTime = Math.min(romanticVideo2.duration || 0, romanticVideo2.currentTime + 10); });
+            if (v2MuteBtn) {
+                v2MuteBtn.addEventListener('click', () => {
+                    romanticVideo2.muted = !romanticVideo2.muted;
+                    if (v2MuteIcon) v2MuteIcon.textContent = romanticVideo2.muted ? '🔇' : '🔊';
+                });
+            }
+            if (v2Seek) {
+                v2Seek.addEventListener('input', () => {
+                    if (romanticVideo2.duration) {
+                        romanticVideo2.currentTime = (parseFloat(v2Seek.value) / 100) * romanticVideo2.duration;
+                    }
+                });
+            }
+            romanticVideo2.addEventListener('timeupdate', () => {
+                if (v2Cur) v2Cur.textContent = formatMediaTime(romanticVideo2.currentTime);
+                if (v2Seek && romanticVideo2.duration) {
+                    v2Seek.value = (romanticVideo2.currentTime / romanticVideo2.duration) * 100;
+                }
+            });
+            romanticVideo2.addEventListener('play', () => {
+                pauseBackgroundMelody();
+                if (v2PlayIcon) v2PlayIcon.textContent = '⏸';
+                if (v2PlayText) v2PlayText.textContent = 'Pause';
+            });
+            romanticVideo2.addEventListener('pause', () => {
+                if (v2PlayIcon) v2PlayIcon.textContent = '▶';
+                if (v2PlayText) v2PlayText.textContent = 'Play';
+            });
+            romanticVideo2.addEventListener('loadedmetadata', () => {
+                if (video2ErrorHint) video2ErrorHint.classList.add('hidden');
+                if (v2Dur) v2Dur.textContent = formatMediaTime(romanticVideo2.duration);
+            });
+            romanticVideo2.addEventListener('error', () => {
+                if (video2ErrorHint) video2ErrorHint.classList.remove('hidden');
+            });
+
+            const localVideoPicker2 = document.getElementById('local-video-picker-2');
+            if (localVideoPicker2) {
+                localVideoPicker2.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) {
+                        romanticVideo2.src = URL.createObjectURL(file);
+                        romanticVideo2.load();
+                        if (video2ErrorHint) video2ErrorHint.classList.add('hidden');
+                        pauseBackgroundMelody();
+                        romanticVideo2.play().catch(() => {});
+                    }
+                });
+            }
+        }
+
+        /* ===================================================
+           8. STEP 9: FINAL ROMANTIC SONG ("KAABIL-E-TAREEF")
+        =================================================== */
+        const romanticSongAudio = document.getElementById('romantic-song-audio');
+        const songSealedCard = document.getElementById('song-sealed-card');
+        const songRevealedWrapper = document.getElementById('song-revealed-wrapper');
+        const songErrorHint = document.getElementById('song-error-hint');
+        const songReflectOverlay = document.getElementById('song-reflect-overlay');
+
+        document.getElementById('open-song-page-btn').addEventListener('click', () => {
+            if (romanticVideo2 && !romanticVideo2.paused) romanticVideo2.pause();
+            resetSongCard();
+            goToStep(9);
+        });
+
+        document.getElementById('back-to-video2-btn').addEventListener('click', () => {
+            if (romanticSongAudio && !romanticSongAudio.paused) romanticSongAudio.pause();
+            resetVideo2Card();
+            goToStep(8);
+        });
+
+        function revealFinalSong() {
+            if (!songRevealedWrapper.classList.contains('hidden')) return;
+            playTone(659.25, 0.55);
+            rosyFlash.classList.remove('flash');
+            void rosyFlash.offsetWidth;
+            rosyFlash.classList.add('flash');
+            burstConfetti(80);
+            spawnFloatingKiss(window.innerWidth / 2, window.innerHeight / 2);
+
+            if (songReflectOverlay) songReflectOverlay.classList.add('active');
+            songSealedCard.classList.add('revealed-hide');
+
+            setTimeout(() => {
+                songSealedCard.style.display = 'none';
+                songRevealedWrapper.classList.remove('hidden');
+                requestAnimationFrame(() => songRevealedWrapper.classList.remove('opacity-0'));
+            }, 650);
+
+            setTimeout(() => {
+                if (songReflectOverlay) songReflectOverlay.classList.remove('active');
+            }, 1550);
+        }
+
+        if (songSealedCard) {
+            songSealedCard.addEventListener('click', revealFinalSong);
+            songSealedCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    revealFinalSong();
+                }
+            });
+        }
+
+        if (romanticSongAudio) {
+            const songPlayBtn = document.getElementById('song-play-btn');
+            const songPlayIcon = document.getElementById('song-play-icon');
+            const songPlayLabel = document.getElementById('song-play-label');
+            const songSeek = document.getElementById('song-seek');
+            const songCur = document.getElementById('song-cur');
+            const songDur = document.getElementById('song-dur');
+            const songBack10 = document.getElementById('song-back10');
+            const songStopBtn = document.getElementById('song-stop-btn');
+            const songFwd10 = document.getElementById('song-fwd10');
+
+            if (songPlayBtn) {
+                songPlayBtn.addEventListener('click', () => {
+                    if (romanticSongAudio.paused) {
+                        pauseBackgroundMelody();
+                        romanticSongAudio.play().catch(() => {});
+                    } else {
+                        romanticSongAudio.pause();
+                    }
+                });
+            }
+            if (songStopBtn) {
+                songStopBtn.addEventListener('click', () => {
+                    romanticSongAudio.pause();
+                    romanticSongAudio.currentTime = 0;
+                    if (songSeek) songSeek.value = 0;
+                    if (songCur) songCur.textContent = '0:00';
+                });
+            }
+            if (songBack10) songBack10.addEventListener('click', () => { romanticSongAudio.currentTime = Math.max(0, romanticSongAudio.currentTime - 10); });
+            if (songFwd10) songFwd10.addEventListener('click', () => { romanticSongAudio.currentTime = Math.min(romanticSongAudio.duration || 0, romanticSongAudio.currentTime + 10); });
+            if (songSeek) {
+                songSeek.addEventListener('input', () => {
+                    if (romanticSongAudio.duration) {
+                        romanticSongAudio.currentTime = (parseFloat(songSeek.value) / 100) * romanticSongAudio.duration;
+                    }
+                });
+            }
+            romanticSongAudio.addEventListener('timeupdate', () => {
+                if (songCur) songCur.textContent = formatMediaTime(romanticSongAudio.currentTime);
+                if (songSeek && romanticSongAudio.duration) {
+                    songSeek.value = (romanticSongAudio.currentTime / romanticSongAudio.duration) * 100;
+                }
+            });
+
+            romanticSongAudio.addEventListener('play', () => {
+                pauseBackgroundMelody();
+                if (songPlayIcon) songPlayIcon.textContent = '⏸';
+                if (songPlayLabel) songPlayLabel.textContent = 'Pause Song 🎵';
+            });
+            romanticSongAudio.addEventListener('pause', () => {
+                if (songPlayIcon) songPlayIcon.textContent = '▶';
+                if (songPlayLabel) songPlayLabel.textContent = 'Tap to Play Song 🎵';
+            });
+            romanticSongAudio.addEventListener('loadedmetadata', () => {
+                if (songErrorHint) songErrorHint.classList.add('hidden');
+                if (songDur) songDur.textContent = formatMediaTime(romanticSongAudio.duration);
+            });
+            romanticSongAudio.addEventListener('error', () => {
+                if (songErrorHint) songErrorHint.classList.remove('hidden');
+            });
+
+            const localSongPicker = document.getElementById('local-song-picker');
+            if (localSongPicker) {
+                localSongPicker.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) {
+                        romanticSongAudio.src = URL.createObjectURL(file);
+                        romanticSongAudio.load();
+                        if (songErrorHint) songErrorHint.classList.add('hidden');
+                        pauseBackgroundMelody();
+                        romanticSongAudio.play().catch(() => {});
+                    }
+                });
+            }
+        }
+
+        document.getElementById('final-replay-btn').addEventListener('click', () => {
+            resetAllAndGoStart();
+        });
+
+        // Step 9 -> Step 10 (Favourite Food & Sweet Treat)
+        const openStep10Btn = document.getElementById('open-step10-btn');
+        if (openStep10Btn) {
+            openStep10Btn.addEventListener('click', () => goToStep(10));
+        }
+
+        const backToSongBtn = document.getElementById('back-to-song-btn');
+        if (backToSongBtn) {
+            backToSongBtn.addEventListener('click', () => {
+                resetSongCard();
+                goToStep(9);
+            });
+        }
+
+        const openFoodPageBtn = document.getElementById('open-food-page-btn');
+        const backToSongFromFoodBtn = document.getElementById('back-to-song-from-food-btn');
+        const openStep11Btn = document.getElementById('open-step11-btn');
+        const backToFoodBtn = document.getElementById('back-to-food-btn');
+
+        if (openFoodPageBtn) {
+            openFoodPageBtn.addEventListener('click', () => goToStep(10));
+        }
+        if (backToSongFromFoodBtn) {
+            backToSongFromFoodBtn.addEventListener('click', () => {
+                resetSongCard();
+                goToStep(9);
+            });
+        }
+        if (openStep11Btn) {
+            openStep11Btn.addEventListener('click', () => goToStep(11));
+        }
+        if (backToFoodBtn) {
+            backToFoodBtn.addEventListener('click', () => goToStep(10));
+        }
+
+        let dosaBitesLeft = 4;
+        let kajuPiecesLeft = 4;
+
+        function checkAllFoodEaten() {
+            const btn11 = document.getElementById('open-step11-btn');
+            if (dosaBitesLeft <= 0 && kajuPiecesLeft <= 0) {
+                const foodFeedback = document.getElementById('food-feedback');
+                if (foodFeedback) foodFeedback.style.opacity = '1';
+                if (btn11) {
+                    btn11.disabled = false;
+                    btn11.className = 'w-full py-4 px-6 rounded-full font-medium text-sm sm:text-base text-white btn-romantic animate-soft-pulse flex items-center justify-center gap-2 transition-all duration-300';
+                    btn11.innerHTML = '<span>One Last Question… 2027 🎆❤️ →</span>';
+                }
+                burstConfetti(80);
+            }
+        }
+
+        function resetFoodTreats() {
+            dosaBitesLeft = 4;
+            kajuPiecesLeft = 4;
+            const btn11 = document.getElementById('open-step11-btn');
+            if (btn11) {
+                btn11.disabled = true;
+                btn11.className = 'w-full py-4 px-6 rounded-full font-medium text-sm sm:text-base text-white/60 bg-white/10 border border-gold/25 flex items-center justify-center gap-2 cursor-not-allowed opacity-60 transition-all duration-300';
+                btn11.innerHTML = '<span>Pehle Dono Treats Finish Kijiye 😋🍽️</span>';
+            }
+            ['dosa-bite-1', 'dosa-bite-2', 'dosa-bite-3', 'dosa-bite-4',
+             'kaju-bite-1', 'kaju-bite-2', 'kaju-bite-3', 'kaju-bite-4'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+                    el.style.opacity = '1';
+                }
+            });
+            const dosaStatus = document.getElementById('dosa-status');
+            const kajuStatus = document.getElementById('kaju-status');
+            const dosaDone = document.getElementById('dosa-done-msg');
+            const kajuDone = document.getElementById('kaju-done-msg');
+            const foodFeedback = document.getElementById('food-feedback');
+            if (dosaStatus) dosaStatus.textContent = 'Bites left: 4 — Tap to eat! 🥄';
+            if (kajuStatus) kajuStatus.textContent = 'Pieces left: 4 — Tap to eat! 💎';
+            if (dosaDone) dosaDone.classList.add('hidden');
+            if (kajuDone) kajuDone.classList.add('hidden');
+            if (foodFeedback) foodFeedback.style.opacity = '0';
+        }
+
+        const southIndianCard = document.getElementById('south-indian-card');
+        if (southIndianCard) {
+            const eatDosa = () => {
+                if (dosaBitesLeft <= 0) return;
+                const biteEl = document.getElementById(`dosa-bite-${5 - dosaBitesLeft}`);
+                if (biteEl) {
+                    biteEl.style.transition = 'opacity 0.35s ease';
+                    biteEl.style.opacity = '0';
+                }
+                dosaBitesLeft--;
+                playTone(523.25 + (4 - dosaBitesLeft) * 40, 0.18);
+                const rect = southIndianCard.getBoundingClientRect();
+                spawnFloatingKiss(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                const dosaStatus = document.getElementById('dosa-status');
+                const dosaDone = document.getElementById('dosa-done-msg');
+                if (dosaBitesLeft > 0) {
+                    if (dosaStatus) dosaStatus.textContent = `Bites left: ${dosaBitesLeft} — Tap to eat! 🥄`;
+                } else {
+                    if (dosaStatus) dosaStatus.textContent = 'All eaten! 🍽️✨';
+                    if (dosaDone) dosaDone.classList.remove('hidden');
+                    burstConfetti(40);
+                }
+                checkAllFoodEaten();
+            };
+            southIndianCard.addEventListener('click', eatDosa);
+            southIndianCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    eatDosa();
+                }
+            });
+        }
+
+        const kajuKatliCard = document.getElementById('kaju-katli-card');
+        if (kajuKatliCard) {
+            const eatKaju = () => {
+                if (kajuPiecesLeft <= 0) return;
+                const pieceEl = document.getElementById(`kaju-bite-${5 - kajuPiecesLeft}`);
+                if (pieceEl) {
+                    pieceEl.style.transition = 'opacity 0.35s ease';
+                    pieceEl.style.opacity = '0';
+                }
+                kajuPiecesLeft--;
+                playTone(587.33 + (4 - kajuPiecesLeft) * 45, 0.18);
+                const rect = kajuKatliCard.getBoundingClientRect();
+                spawnFloatingKiss(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                const kajuStatus = document.getElementById('kaju-status');
+                const kajuDone = document.getElementById('kaju-done-msg');
+                if (kajuPiecesLeft > 0) {
+                    if (kajuStatus) kajuStatus.textContent = `Pieces left: ${kajuPiecesLeft} — Tap to eat! 💎`;
+                } else {
+                    if (kajuStatus) kajuStatus.textContent = 'All eaten! 💖✨';
+                    if (kajuDone) kajuDone.classList.remove('hidden');
+                    burstConfetti(40);
+                }
+                checkAllFoodEaten();
+            };
+            kajuKatliCard.addEventListener('click', eatKaju);
+            kajuKatliCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    eatKaju();
+                }
+            });
+        }
+
+        // Step 11: 2027 Romantic Proposal Modal & Runaway NO Button
+        const modal2027 = document.getElementById('modal-2027');
+        const closeModal2027 = document.getElementById('close-modal-2027');
+        const yes2027Btn = document.getElementById('yes-2027-btn');
+        const no2027Btn = document.getElementById('no-2027-btn');
+        const noTeaseMsg = document.getElementById('no-tease-msg');
+        let hasClickedNo = false;
+
+        function resetNo2027Btn() {
+            hasClickedNo = false;
+            if (no2027Btn) {
+                const proposalBtnArea = document.getElementById('proposal-btn-area');
+                if (proposalBtnArea && no2027Btn.parentElement !== proposalBtnArea) {
+                    proposalBtnArea.appendChild(no2027Btn);
+                }
+                no2027Btn.style.display = '';
+                no2027Btn.style.position = '';
+                no2027Btn.style.left = '';
+                no2027Btn.style.top = '';
+                no2027Btn.style.zIndex = '';
+                no2027Btn.style.margin = '';
+                no2027Btn.style.transform = '';
+                no2027Btn.style.transition = '';
+            }
+            if (noTeaseMsg) noTeaseMsg.style.opacity = '0';
+        }
+
+        if (backToFoodBtn) {
+            backToFoodBtn.addEventListener('click', () => {
+                resetNo2027Btn();
+                goToStep(10);
+            });
+        }
+
+        if (yes2027Btn && modal2027) {
+            yes2027Btn.addEventListener('click', () => {
+                burstConfetti(100);
+                playTone(659.25, 0.5);
+                if (no2027Btn) {
+                    no2027Btn.style.display = 'none';
+                }
+                modal2027.classList.remove('hidden');
+                modal2027.classList.add('flex');
+            });
+        }
+
+        if (no2027Btn) {
+            const teaseMessages = [
+                'Nice try! 😉',
+                'Areee, NO button bhaag raha hai! 😂',
+                'Bas YES hi option hai! ❤️',
+                'Pakad ke dikhao! 😜',
+                'Itna aasan nahi hai! 😎'
+            ];
+            let teaseIdx = 0;
+
+            const moveNoBtn = () => {
+                // Move to document.body so parent transform/backdrop-filter never clips position:fixed
+                if (no2027Btn.parentElement !== document.body) {
+                    document.body.appendChild(no2027Btn);
+                }
+
+                const btnW = no2027Btn.offsetWidth || 100;
+                const btnH = no2027Btn.offsetHeight || 44;
+                const pad = 24;
+                const maxX = Math.max(pad, window.innerWidth - btnW - pad);
+                const maxY = Math.max(pad, window.innerHeight - btnH - pad);
+
+                let newX = pad + Math.random() * (maxX - pad);
+                let newY = pad + Math.random() * (maxY - pad);
+
+                no2027Btn.style.position = 'fixed';
+                no2027Btn.style.zIndex = '80';
+                no2027Btn.style.margin = '0';
+                no2027Btn.style.transition = 'left 0.12s ease-out, top 0.12s ease-out';
+                no2027Btn.style.transform = 'none';
+                no2027Btn.style.left = `${Math.round(newX)}px`;
+                no2027Btn.style.top = `${Math.round(newY)}px`;
+
+                if (noTeaseMsg) {
+                    noTeaseMsg.textContent = teaseMessages[teaseIdx % teaseMessages.length];
+                    noTeaseMsg.style.opacity = '1';
+                    teaseIdx++;
+                }
+            };
+
+            // Only start running away AFTER the first click/tap on NO
+            no2027Btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                hasClickedNo = true;
+                moveNoBtn();
+            });
+            no2027Btn.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                hasClickedNo = true;
+                moveNoBtn();
+            }, { passive: false });
+
+            no2027Btn.addEventListener('pointerenter', () => {
+                if (hasClickedNo) moveNoBtn();
+            });
+            no2027Btn.addEventListener('mouseenter', () => {
+                if (hasClickedNo) moveNoBtn();
+            });
+            no2027Btn.addEventListener('mousemove', () => {
+                if (hasClickedNo) moveNoBtn();
+            });
+            no2027Btn.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                hasClickedNo = true;
+                moveNoBtn();
+            });
+
+            // Once clicked, move away whenever cursor gets close
+            const proposalCard = document.getElementById('proposal-2027-card');
+            if (proposalCard) {
+                proposalCard.addEventListener('mousemove', (e) => {
+                    if (!hasClickedNo) return;
+                    const rect = no2027Btn.getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    if (Math.hypot(e.clientX - cx, e.clientY - cy) < 85) {
+                        moveNoBtn();
+                    }
+                });
+            }
+        }
+
+        if (closeModal2027 && modal2027) {
+            closeModal2027.addEventListener('click', () => {
+                modal2027.classList.add('hidden');
+                modal2027.classList.remove('flex');
+            });
+        }
+
+        // Step 11 -> Step 12 (Final Orchid Flower Page)
+        const openOrchidBtn = document.getElementById('open-orchid-btn');
+        const backToStep11Btn = document.getElementById('back-to-step11-btn');
+        const bloomOrchidBtn = document.getElementById('bloom-orchid-btn');
+        const orchidSvg = document.getElementById('orchid-svg');
+        const orchidWishBox = document.getElementById('orchid-wish-box');
+        const orchidReplayBtn = document.getElementById('orchid-replay-btn');
+
+        if (openOrchidBtn) {
+            openOrchidBtn.addEventListener('click', () => {
+                resetNo2027Btn();
+                goToStep(12);
+            });
+        }
+
+        if (backToStep11Btn) {
+            backToStep11Btn.addEventListener('click', () => {
+                resetNo2027Btn();
+                goToStep(11);
+            });
+        }
+
+        if (bloomOrchidBtn) {
+            bloomOrchidBtn.addEventListener('click', () => {
+                if (orchidSvg) orchidSvg.classList.add('bloomed');
+                if (orchidWishBox) orchidWishBox.classList.add('show');
+                bloomOrchidBtn.classList.add('hidden');
+                burstConfetti(100);
+                spawnFloatingKiss(window.innerWidth / 2, window.innerHeight / 2);
+                playTone(659.25, 0.55);
+            });
+        }
+
+        if (orchidReplayBtn) {
+            orchidReplayBtn.addEventListener('click', resetAllAndGoStart);
+        }
+
+        // Step 12 -> Step 13 (Mysterious Question: Tea vs Zaman)
+        const openStep13Btn = document.getElementById('open-step13-btn');
+        const backToOrchidBtn = document.getElementById('back-to-orchid-btn');
+        const chooseTeaBtn = document.getElementById('choose-tea-btn');
+        const chooseZamanBtn = document.getElementById('choose-zaman-btn');
+        const mysteryReplayBtn = document.getElementById('mystery-replay-btn');
+        const modalMystery = document.getElementById('modal-mystery');
+        const closeModalMystery = document.getElementById('close-modal-mystery');
+        const mysteryModalEmoji = document.getElementById('mystery-modal-emoji');
+        const mysteryModalTitle = document.getElementById('mystery-modal-title');
+        const mysteryModalDesc = document.getElementById('mystery-modal-desc');
+
+        if (openStep13Btn) {
+            openStep13Btn.addEventListener('click', () => goToStep(13));
+        }
+        if (backToOrchidBtn) {
+            backToOrchidBtn.addEventListener('click', () => goToStep(12));
+        }
+        if (mysteryReplayBtn) {
+            mysteryReplayBtn.addEventListener('click', resetAllAndGoStart);
+        }
+        if (closeModalMystery && modalMystery) {
+            closeModalMystery.addEventListener('click', () => {
+                modalMystery.classList.add('hidden');
+                modalMystery.classList.remove('flex');
+            });
+        }
+
+        if (chooseTeaBtn && modalMystery) {
+            chooseTeaBtn.addEventListener('click', () => {
+                if (mysteryModalEmoji) mysteryModalEmoji.textContent = '😅☕';
+                if (mysteryModalTitle) mysteryModalTitle.textContent = 'Wrong Answer!';
+                if (mysteryModalDesc) mysteryModalDesc.textContent = 'Try again! Tea is good, but someone else is way better. 😉';
+                modalMystery.classList.remove('hidden');
+                modalMystery.classList.add('flex');
+            });
+        }
+
+        if (chooseZamanBtn && modalMystery) {
+            chooseZamanBtn.addEventListener('click', () => {
+                if (mysteryModalEmoji) mysteryModalEmoji.textContent = '💖😍';
+                if (mysteryModalTitle) mysteryModalTitle.textContent = 'Of course, always me!';
+                if (mysteryModalDesc) mysteryModalDesc.textContent = 'I knew it! Thank you for choosing me over tea, Sara Fatma! ❤️';
+                burstConfetti(100);
+                spawnFloatingKiss(window.innerWidth / 2, window.innerHeight / 2);
+                playTone(659.25, 0.55);
+                modalMystery.classList.remove('hidden');
+                modalMystery.classList.add('flex');
+            });
+        }
+
+        // Initialize Everything on Window Load
+        /* ===================================================
+           LIVE COUNT-UP TIMER (Since 20 Dec 2026, 1:37 AM IST)
+        =================================================== */
+        const startMeetingTime = new Date('2026-12-20T01:37:00+05:30').getTime();
+
+        function updateLiveTimer() {
+            const daysEl = document.getElementById('timer-days');
+            const hoursEl = document.getElementById('timer-hours');
+            const minutesEl = document.getElementById('timer-minutes');
+            const secondsEl = document.getElementById('timer-seconds');
+            if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+            const now = Date.now();
+            const diff = Math.max(0, now - startMeetingTime);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minutesEl.textContent = String(minutes).padStart(2, '0');
+            secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvases();
+            initBgParticles();
+        });
+
+        window.onload = function () {
+            resizeCanvases();
+            initBgParticles();
+            animateBg();
+            animateFx();
+            updateLiveTimer();
+            setInterval(updateLiveTimer, 1000);
+        };
+    </script>
+</body>
+</html>
